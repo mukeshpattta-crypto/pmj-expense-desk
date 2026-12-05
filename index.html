@@ -2,35 +2,39 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>PMJ Expense Desk</title>
 <meta name="theme-color" content="#000080">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" type="image/png" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="PMJ Expenses">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
 <style>
-:root{
-  --face:#c0c0c0; --hi:#ffffff; --lt:#dfdfdf; --sh:#808080; --dk:#0a0a0a;
-  --navy:#000080; --desk:#008080;
-}
+:root{--face:#c0c0c0;--hi:#fff;--lt:#dfdfdf;--sh:#808080;--dk:#0a0a0a;--navy:#000080;--desk:#008080}
 *{box-sizing:border-box}
-html,body{margin:0;height:100%}
-body{background:var(--desk);font:13px Tahoma,"MS Sans Serif",Verdana,Arial,sans-serif;color:#000;-webkit-font-smoothing:none}
+html,body{margin:0;min-height:100%}
+body{background:var(--desk);font:13px Tahoma,"MS Sans Serif",Verdana,Arial,sans-serif;color:#000;-webkit-text-size-adjust:100%}
 body.wait,body.wait *{cursor:progress!important}
 .win{background:var(--face);box-shadow:inset -1px -1px var(--dk),inset 1px 1px var(--lt),inset -2px -2px var(--sh),inset 2px 2px var(--hi);padding:3px}
 .title{background:linear-gradient(90deg,var(--navy),#1084d0);color:#fff;font-weight:bold;padding:3px 3px 3px 5px;display:flex;align-items:center;gap:6px;user-select:none}
 .title .t{flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .title .ico{width:16px;height:16px;flex:none}
-.btn.tbtn{width:20px;height:18px;padding:0;min-width:0;min-height:0;font:bold 11px/1 Tahoma,sans-serif;display:inline-flex;align-items:center;justify-content:center}
-.btn{background:var(--face);border:none;color:#000;font:inherit;padding:4px 12px;min-width:72px;min-height:24px;box-shadow:inset -1px -1px var(--dk),inset 1px 1px var(--hi),inset -2px -2px var(--sh),inset 2px 2px var(--lt);cursor:pointer}
+.btn{background:var(--face);border:none;color:#000;font:inherit;padding:4px 12px;min-width:72px;min-height:24px;box-shadow:inset -1px -1px var(--dk),inset 1px 1px var(--hi),inset -2px -2px var(--sh),inset 2px 2px var(--lt);cursor:pointer;touch-action:manipulation}
 .btn:active:not(:disabled){box-shadow:inset -1px -1px var(--hi),inset 1px 1px var(--dk),inset -2px -2px var(--lt),inset 2px 2px var(--sh);padding:5px 11px 3px 13px}
 .btn:focus-visible{outline:1px dotted #000;outline-offset:-5px}
 .btn:disabled{color:var(--sh);text-shadow:1px 1px var(--hi);cursor:default}
 .btn.def{box-shadow:inset -1px -1px var(--dk),inset 1px 1px var(--dk),inset -2px -2px var(--dk),inset 2px 2px var(--hi),inset -3px -3px var(--sh),inset 3px 3px var(--lt)}
-.btn.sm{min-width:0;padding:2px 8px;min-height:20px}
+.btn.sm{min-width:0;padding:2px 8px;min-height:22px}
+.btn.tbtn{width:20px;height:18px;padding:0;min-width:0;min-height:0;font:bold 11px/1 Tahoma,sans-serif;display:inline-flex;align-items:center;justify-content:center}
 input,select,textarea{font:inherit;background:#fff;border:none;padding:3px 4px;min-height:22px;box-shadow:inset -1px -1px var(--hi),inset 1px 1px var(--sh),inset -2px -2px var(--lt),inset 2px 2px var(--dk);border-radius:0;color:#000;max-width:100%}
 input[readonly]{background:var(--face)}
 input:focus,select:focus,textarea:focus{outline:1px dotted #000;outline-offset:-4px}
 textarea{resize:vertical;min-height:44px}
 .dlg textarea{width:100%}
-fieldset{border:none;box-shadow:inset -1px -1px var(--hi),inset 1px 1px var(--sh),inset -2px -2px var(--sh),inset 2px 2px var(--hi);padding:12px 10px 10px;margin:10px 0 0}
+fieldset{border:none;box-shadow:inset -1px -1px var(--hi),inset 1px 1px var(--sh),inset -2px -2px var(--sh),inset 2px 2px var(--hi);padding:12px 10px 10px;margin:10px 0 0;min-width:0}
 legend{padding:0 4px;background:var(--face)}
 label{user-select:none}
 .app{max-width:1220px;margin:12px auto;display:flex;flex-direction:column;min-height:calc(100vh - 24px)}
@@ -38,9 +42,10 @@ label{user-select:none}
 .toolbar{display:flex;flex-wrap:wrap;gap:4px;align-items:center;padding:3px 2px 6px;border-bottom:1px solid var(--sh);box-shadow:0 1px var(--hi);margin-bottom:6px}
 .toolbar .sep{width:2px;align-self:stretch;border-left:1px solid var(--sh);border-right:1px solid var(--hi);margin:0 4px}
 .toolbar label{display:flex;align-items:center;gap:4px}
-.tabs{display:flex;flex-wrap:wrap;padding-left:2px;position:relative;z-index:1}
-.tab{background:var(--face);border:none;font:inherit;padding:4px 12px 3px;margin-top:2px;box-shadow:inset 1px 1px var(--hi),inset -1px 0 var(--dk),inset -2px 0 var(--sh),inset 2px 2px var(--lt);cursor:pointer;color:#000}
-.tab.on{margin-top:0;padding:5px 14px 5px;margin-bottom:-2px;position:relative;z-index:2;font-weight:bold}
+.tabs{display:flex;padding-left:2px;position:relative;z-index:1;overflow-x:auto;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tab{background:var(--face);border:none;font:inherit;padding:4px 12px 3px;margin-top:2px;box-shadow:inset 1px 1px var(--hi),inset -1px 0 var(--dk),inset -2px 0 var(--sh),inset 2px 2px var(--lt);cursor:pointer;color:#000;white-space:nowrap;flex:none}
+.tab.on{margin-top:0;padding:5px 14px;margin-bottom:-2px;position:relative;z-index:2;font-weight:bold}
 .panel{background:var(--face);box-shadow:inset -1px -1px var(--dk),inset 1px 1px var(--hi),inset -2px -2px var(--sh),inset 2px 2px var(--lt);padding:10px;flex:1;min-height:0;overflow:auto}
 .status{display:flex;gap:2px;margin-top:3px}
 .status>div{box-shadow:inset -1px -1px var(--hi),inset 1px 1px var(--sh);padding:2px 6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -48,17 +53,16 @@ label{user-select:none}
 .grid{display:grid;grid-template-columns:140px 1fr;gap:6px 10px;align-items:center}
 .grid>label{text-align:right}
 .grid .full{grid-column:1/-1}
-.grid>select,.grid>textarea,.grid>input:not([type=date]){width:100%;max-width:460px}
+.grid>select,.grid>textarea,.grid>input:not([type=date]):not([type=checkbox]){width:100%;max-width:460px}
 .row{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
-.right{text-align:right}
 .muted{color:#404040}
 .hint{color:#404040;font-size:12px}
 .sunken{background:#fff;box-shadow:inset -1px -1px var(--hi),inset 1px 1px var(--sh),inset -2px -2px var(--lt),inset 2px 2px var(--dk);padding:2px}
-.lvwrap{background:#fff;box-shadow:inset -1px -1px var(--hi),inset 1px 1px var(--sh),inset -2px -2px var(--lt),inset 2px 2px var(--dk);padding:2px;overflow:auto;max-height:62vh}
+.lvwrap{background:#fff;box-shadow:inset -1px -1px var(--hi),inset 1px 1px var(--sh),inset -2px -2px var(--lt),inset 2px 2px var(--dk);padding:2px;overflow:auto;max-height:62vh;-webkit-overflow-scrolling:touch}
 table.lv{border-collapse:collapse;width:100%;background:#fff}
 table.lv th{position:sticky;top:0;background:var(--face);font-weight:normal;text-align:left;padding:2px 6px;white-space:nowrap;box-shadow:inset -1px -1px var(--dk),inset 1px 1px var(--hi),inset -2px -2px var(--sh);cursor:pointer;user-select:none;z-index:1}
 table.lv th.num,table.lv td.num{text-align:right}
-table.lv td{padding:2px 6px;white-space:nowrap;border-bottom:1px dotted #d8d8d8;max-width:260px;overflow:hidden;text-overflow:ellipsis}
+table.lv td{padding:3px 6px;white-space:nowrap;border-bottom:1px dotted #d8d8d8;max-width:260px;overflow:hidden;text-overflow:ellipsis}
 table.lv tbody tr{cursor:default}
 table.lv tbody tr:hover{background:#e8e8ff}
 table.lv tbody tr.sel,table.lv tbody tr.sel:hover{background:var(--navy);color:#fff}
@@ -66,30 +70,32 @@ table.lv tbody tr.sel .st{color:#fff!important}
 table.lv tfoot td{font-weight:bold;background:#f0f0f0;border-top:1px solid var(--sh)}
 table.lv td.empty{text-align:center;color:var(--sh);padding:14px}
 .st{font-weight:bold}
-.st-Pending{color:#8a6d00}.st-Approved{color:#006400}.st-Rejected{color:#b00000}.st-Query{color:#7a007a}.st-Paid{color:#00008b}.st-Withdrawn{color:#707070}
+.st-Pending{color:#8a6d00}.st-Approved{color:#006400}.st-Rejected{color:#b00000}.st-Query{color:#7a007a}.st-Paid{color:#00008b}.st-Withdrawn{color:#707070}.st-OwnerReview{color:#c05000}
 .flag{display:inline-block;background:#ffff80;border:1px solid #000;font-size:11px;padding:0 3px;margin-right:3px;color:#000}
-.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:8px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(165px,1fr));gap:8px}
 .kpi{margin:0}
-.kpi .v{font-size:20px;font-weight:bold;font-family:"Courier New",monospace}
+.kpi.click{cursor:pointer}
+.kpi.click:hover{background:#d0d0d0}
+.kpi .v{font-size:20px;font-weight:bold;font-family:"Courier New",monospace;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .kpi .s{font-size:12px;color:#404040}
 .cols{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.bar{height:12px;min-width:2px;background:repeating-linear-gradient(90deg,var(--navy) 0 7px,transparent 7px 9px)}
+.bar{height:12px;min-width:0;background:repeating-linear-gradient(90deg,var(--navy) 0 7px,transparent 7px 9px)}
 .barbox{width:140px;padding:2px;box-shadow:inset -1px -1px var(--hi),inset 1px 1px var(--sh);background:#fff}
 .chart{display:flex;align-items:flex-end;gap:10px;height:160px;padding:8px 8px 0;border-bottom:1px solid #000}
 .chart .c{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;min-width:0}
 .chart .c .b{width:70%;max-width:48px;background:repeating-linear-gradient(0deg,var(--navy) 0 7px,#1084d0 7px 9px);border:1px solid #000;border-bottom:none}
 .chart .c .lbl{font-size:11px;white-space:nowrap}
 .chartx{display:flex;gap:10px;padding:2px 8px 0}
-.chartx div{flex:1;text-align:center;font-size:11px}
+.chartx div{flex:1;text-align:center;font-size:11px;white-space:nowrap;overflow:hidden}
 .files{display:flex;flex-direction:column;gap:3px;margin-top:4px}
-.files .f{display:flex;gap:6px;align-items:center}
+.files .f{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
 .thumbs{display:flex;flex-wrap:wrap;gap:8px}
 .thumbs a{display:flex;flex-direction:column;align-items:center;gap:2px;color:#00f;font-size:12px}
 .thumbs img{max-width:150px;max-height:150px;border:1px solid #000;background:#fff}
 .overlay{position:fixed;inset:0;background:rgba(0,0,0,.25);display:flex;align-items:center;justify-content:center;z-index:50;padding:10px}
 .dlg{width:100%;max-width:520px;max-height:94vh;display:flex;flex-direction:column}
 .dlg.wide{max-width:720px}
-.dlg .dbody{padding:12px;overflow:auto}
+.dlg .dbody{padding:12px;overflow:auto;-webkit-overflow-scrolling:touch}
 .dlg .dbtns{display:flex;gap:6px;justify-content:flex-end;padding:8px 10px 6px;flex-wrap:wrap}
 .msg{display:flex;gap:12px;align-items:flex-start}
 .msg .mi{flex:none;width:32px;height:32px}
@@ -97,65 +103,87 @@ table.lv td.empty{text-align:center;color:var(--sh);padding:14px}
 .kv div:nth-child(odd){color:#404040}
 .kv div:nth-child(even){word-break:break-word}
 .hidden{display:none!important}
-.login{max-width:380px;margin:12vh auto 0}
+.login{max-width:400px;margin:10vh auto 0}
 .banner{display:flex;gap:10px;align-items:center;background:var(--navy);color:#fff;padding:10px 12px;margin:-12px -12px 12px}
 .banner b{font-size:16px}
-.chk{width:16px;height:16px;min-height:0;padding:0;margin:0}
+.chk{width:16px;height:16px;min-height:0;padding:0;margin:0;vertical-align:middle}
+.warnbox{background:#ffffe1;border:1px solid #000;padding:6px 8px;margin-bottom:8px;display:flex;gap:8px;align-items:flex-start}
+.tip{position:fixed;z-index:200;background:#ffffe1;color:#000;border:1px solid #000;font:12px Tahoma,sans-serif;padding:3px 6px;max-width:280px;box-shadow:2px 2px 0 rgba(0,0,0,.35);pointer-events:none;white-space:pre-line}
+.lockscreen{position:fixed;inset:0;background:var(--desk);z-index:300;display:flex;align-items:center;justify-content:center;padding:10px}
 @media (max-width:720px){
-  .app{margin:0;min-height:100vh}
+  .app{margin:0;min-height:100vh;padding-bottom:env(safe-area-inset-bottom)}
   body{font-size:14px}
   input,select,textarea{font-size:16px}
   .grid{grid-template-columns:1fr}
   .grid>label{text-align:left;margin-bottom:-4px}
   .cols{grid-template-columns:1fr}
-  .kv{grid-template-columns:110px 1fr}
-  .tab{padding:6px 10px 5px}
+  .kv{grid-template-columns:105px 1fr}
+  .tab{padding:7px 10px 6px}
   .lvwrap{max-height:none}
-  .barbox{width:80px}
+  .barbox{width:70px}
+  .mh{display:none}
+  table.lv td,table.lv th{padding:4px 5px;max-width:170px}
+  .btn{min-height:32px}
+  .btn.sm{min-height:30px;padding:2px 10px}
+  .toolbar label{flex:1 1 140px}
+  .toolbar label select,.toolbar input[type=search]{flex:1;min-width:0}
+  .toolbar input[type=search]{flex:1 1 100%}
+  .overlay{padding:0;align-items:stretch}
+  .dlg,.dlg.wide{max-width:none;max-height:none;height:100%}
+  .dlg .dbody{flex:1}
+  .dlg .dbtns .btn{flex:1 1 40%}
+  .kpi .v{font-size:18px}
+  .login{margin:0;max-width:none;min-height:100vh}
+  .status #stSync{display:none}
 }
 </style>
 </head>
 <body>
-
-<!-- ICONS (inline svg symbols) -->
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
-  <symbol id="i-app" viewBox="0 0 16 16"><rect x="1" y="2" width="14" height="12" fill="#fff" stroke="#000"/><rect x="1" y="2" width="14" height="3" fill="#000080"/><path d="M3 8h6M3 10h8M3 12h5" stroke="#000"/><text x="10.5" y="13" font-size="6" font-weight="bold" fill="#008000">₹</text></symbol>
+  <symbol id="i-app" viewBox="0 0 16 16"><rect x="1" y="2" width="14" height="12" fill="#c0c0c0" stroke="#000"/><rect x="1.5" y="2.5" width="13" height="3" fill="#000080"/><rect x="3" y="7" width="10" height="6" fill="#fff" stroke="#000" stroke-width=".6"/><text x="8" y="12.4" text-anchor="middle" font-size="6" font-weight="bold" fill="#006e00">₹</text></symbol>
   <symbol id="i-info" viewBox="0 0 32 32"><circle cx="16" cy="16" r="14" fill="#fff" stroke="#000080" stroke-width="2"/><rect x="14" y="13" width="4" height="11" fill="#000080"/><rect x="14" y="7" width="4" height="4" fill="#000080"/></symbol>
-  <symbol id="i-err" viewBox="0 0 32 32"><circle cx="16" cy="16" r="14" fill="#e00000" stroke="#600" stroke-width="1"/><path d="M10 10l12 12M22 10L10 22" stroke="#fff" stroke-width="3.5"/></symbol>
+  <symbol id="i-err" viewBox="0 0 32 32"><circle cx="16" cy="16" r="14" fill="#e00000" stroke="#600"/><path d="M10 10l12 12M22 10L10 22" stroke="#fff" stroke-width="3.5"/></symbol>
   <symbol id="i-warn" viewBox="0 0 32 32"><path d="M16 3l14 26H2z" fill="#ffff00" stroke="#000" stroke-width="1.5"/><rect x="14.5" y="11" width="3" height="10" fill="#000"/><rect x="14.5" y="23" width="3" height="3" fill="#000"/></symbol>
   <symbol id="i-q" viewBox="0 0 32 32"><circle cx="16" cy="16" r="14" fill="#fff" stroke="#000080" stroke-width="2"/><text x="16" y="23" text-anchor="middle" font-size="19" font-weight="bold" fill="#000080" font-family="Tahoma,sans-serif">?</text></symbol>
+  <symbol id="i-key" viewBox="0 0 32 32"><circle cx="10" cy="16" r="7" fill="#ffd700" stroke="#000"/><circle cx="10" cy="16" r="2.5" fill="#fff" stroke="#000"/><rect x="16" y="14.5" width="13" height="3" fill="#ffd700" stroke="#000"/><rect x="24" y="17" width="2.5" height="4" fill="#ffd700" stroke="#000"/></symbol>
 </svg>
 
-<!-- LOGIN -->
+<!-- LOG ON -->
 <div id="loginView" class="win login hidden">
   <div class="title"><svg class="ico"><use href="#i-app"/></svg><span class="t">PMJ Expense Desk - Log On</span></div>
   <div style="padding:12px">
     <div class="banner"><svg width="32" height="32"><use href="#i-app"/></svg><div><b>PMJ Expense Desk</b><div style="font-size:12px">Branch expenses, bills and approvals</div></div></div>
-    <div class="row" style="margin-bottom:10px">
-      <label><input type="radio" name="role" value="branch" checked class="chk"> Branch</label>
-      <label style="margin-left:14px"><input type="radio" name="role" value="acct" class="chk"> Accountant</label>
-    </div>
+    <button class="btn instBtn hidden" style="width:100%;margin-bottom:12px;font-weight:bold;min-height:36px" onclick="doInstall()" data-tip="Put this app on your phone home screen or PC desktop. Then it opens like a normal app.">&#11015; Install app on this device</button>
+    <fieldset style="margin:0 0 10px"><legend>I am</legend>
+      <div class="row" style="gap:16px">
+        <label data-tip="Branch staff: send expenses, bills and advance requests."><input type="radio" name="role" value="branch" checked class="chk"> Branch</label>
+        <label data-tip="Accountant: check bills, approve, query, reject, mark paid."><input type="radio" name="role" value="acct" class="chk"> Accountant</label>
+        <label data-tip="Owner: full control. PINs, limits, big approvals, log."><input type="radio" name="role" value="owner" class="chk"> Owner</label>
+      </div>
+    </fieldset>
     <div class="grid" style="grid-template-columns:100px 1fr">
-      <label for="lgBranch" class="bOnly">Branch:</label><select id="lgBranch" class="bOnly"></select>
-      <label for="lgName" class="bOnly">Your name:</label><input id="lgName" class="bOnly" autocomplete="name" maxlength="60">
-      <label for="lgPin">PIN:</label><input id="lgPin" type="password" inputmode="numeric" maxlength="8" autocomplete="current-password">
+      <label for="lgBranch" class="bOnly">Branch:</label><select id="lgBranch" class="bOnly" data-tip="Select your branch."></select>
+      <label for="lgName" class="bOnly">Your name:</label><input id="lgName" class="bOnly" autocomplete="name" maxlength="60" data-tip="Type your own name. It shows on each entry you send.">
+      <label for="lgPin">PIN:</label><input id="lgPin" type="password" inputmode="numeric" maxlength="8" autocomplete="current-password" data-tip="Type the PIN you got from the owner.">
+      <span></span><label style="text-align:left" data-tip="ON: stay logged on this device. OFF: log off when you close the app. Use OFF on a shared PC."><input type="checkbox" id="lgRemember" class="chk" checked> Keep me logged on</label>
     </div>
     <div class="row" style="justify-content:flex-end;margin-top:14px">
-      <button class="btn def" id="lgOk">OK</button>
-      <button class="btn" id="lgReload">Reload</button>
+      <button class="btn def" id="lgOk" data-tip="Log on with this PIN.">OK</button>
+      <button class="btn" id="lgReload" data-tip="Load the branch list again from the server.">Reload</button>
     </div>
+    <div class="hint" id="lgNote" style="margin-top:10px"></div>
   </div>
 </div>
 
-<!-- MAIN APP -->
+<!-- MAIN -->
 <div id="appView" class="win app hidden">
   <div class="title"><svg class="ico"><use href="#i-app"/></svg><span class="t" id="winTitle">PMJ Expense Desk</span>
-    <button class="btn tbtn" title="Help" id="btnHelp">?</button>
-    <button class="btn tbtn" title="Sign out" id="btnX">×</button>
+    <button class="btn tbtn" id="btnHelp" data-tip="Help: how to use this screen.">?</button>
+    <button class="btn tbtn" id="btnX" data-tip="Sign out.">×</button>
   </div>
   <div class="body">
     <div class="toolbar" id="toolbar"></div>
-    <div class="tabs" id="tabs"></div>
+    <div class="tabs" id="tabs" role="tablist"></div>
     <div class="panel" id="panel"></div>
   </div>
   <div class="status">
@@ -166,114 +194,186 @@ table.lv td.empty{text-align:center;color:var(--sh);padding:14px}
 </div>
 
 <div id="dlgRoot"></div>
+<div id="tip" class="tip hidden" role="tooltip"></div>
 
 <script>
 /* ======================= CONFIG ======================= */
 // Paste your Google Apps Script Web app URL here (ends with /exec)
-const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbyJIYWTXHChRAIgHqTwrt7NGcKoUvqBunnhnXPxh5NqnJTzt75aOZnYjnH2G6hiWMPzig/exec';
+const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbwa-NwuIQtWfvJVL0nRhilARqMkqewfXqQQucTcBXw0H4smJfcR8DciqgZ4w81-QCgF/exec';
+const APP_VERSION = '2.0';
 
 /* ======================= CONSTANTS ======================= */
-const CATEGORIES = ['Fuel / Diesel','Transport / Freight','Loading / Unloading','Labour','Tea / Food / Refreshment',
-  'Stationery / Printing','Courier / Postage','Repairs / Maintenance','Electricity','Internet / Phone','Rent',
-  'Travel / Conveyance','Lodging','Housekeeping / Cleaning','Security','Packing Material','Office Supplies',
-  'Govt Fees / Permits','Medical / First Aid','Miscellaneous'];
-const PAID_FROM = ['From advance','Own money (reimburse)','Company account'];
-const PAY_MODES = ['Cash','UPI','Bank transfer','Card','Cheque'];
-const EXP_ST = ['Pending','Approved','Query','Rejected','Paid','Withdrawn'];
-const ADV_ST = ['Pending','Approved','Rejected','Paid','Withdrawn'];
-const MAX_FILES = 5, MAX_PDF = 8e6;
+const CFG = {
+  categories: ['Fuel / Diesel','Transport / Freight','Loading / Unloading','Labour','Tea / Food / Refreshment','Stationery / Printing','Courier / Postage','Repairs / Maintenance','Electricity','Internet / Phone','Rent','Travel / Conveyance','Lodging','Housekeeping / Cleaning','Security','Packing Material','Office Supplies','Govt Fees / Permits','Medical / First Aid','Miscellaneous'],
+  paidFrom: ['From advance','Own money (reimburse)','Company account'],
+  payModes: ['Cash','UPI','Bank transfer','Card','Cheque'],
+  limit: 10000
+};
+const STATUSES = ['Pending','Query','Owner Review','Approved','Rejected','Paid','Withdrawn'];
+const ST_TIP = {
+  'Pending':'Waiting for the accountant.',
+  'Query':'Accountant needs more data. Read the remark.',
+  'Owner Review':'More than the limit. Waiting for Owner approval.',
+  'Approved':'Approved. Not paid yet.',
+  'Rejected':'Not accepted. Read the remark.',
+  'Paid':'Money is paid / reimbursed.',
+  'Withdrawn':'Cancelled by the branch.'
+};
+const ROLE = {branch:'Branch', acct:'Accountant', owner:'Owner'};
+const MAX_FILES = 5, MAX_PDF = 8e6, FETCH_TIMEOUT = 120000;
 
 /* ======================= STATE ======================= */
 const S = { session:null, branches:[], my:null, all:null, tab:null, sort:{}, sel:new Set(),
-  f:{ branch:'', month:'', status:'', q:'' }, myView:'exp', myMonth:'', bills:[], lastSync:null };
+  f:{branch:'', month:'', status:'', q:''}, myView:'exp', myMonth:'', bills:[], lastSync:0, logQ:'' };
 
 /* ======================= UTIL ======================= */
 const $ = s => document.querySelector(s);
-const el = (tag, attrs={}, ...kids) => {
+function el(tag, attrs={}, ...kids){
   const e = document.createElement(tag);
-  for (const [k,v] of Object.entries(attrs)) {
+  for (const [k,v] of Object.entries(attrs||{})) {
     if (v == null || v === false) continue;
     if (k === 'class') e.className = v;
     else if (k === 'text') e.textContent = v;
-    else if (k.startsWith('on')) e.addEventListener(k.slice(2), v);
+    else if (k === 'tip') e.setAttribute('data-tip', v);
+    else if (k.startsWith('on') && typeof v === 'function') e.addEventListener(k.slice(2), v);
     else if (k === 'value') e.value = v;
+    else if (k === 'checked') e.checked = !!v;
     else e.setAttribute(k, v === true ? '' : v);
   }
-  for (const k of kids.flat()) if (k != null && k !== false) e.append(k.nodeType ? k : document.createTextNode(String(k)));
+  for (const k of kids.flat(5)) if (k != null && k !== false) e.append(k.nodeType ? k : document.createTextNode(String(k)));
   return e;
-};
+}
 const store = {
-  get(k){ try { return JSON.parse(localStorage.getItem('pmjx_'+k)); } catch(e){ return null; } },
-  set(k,v){ try { localStorage.setItem('pmjx_'+k, JSON.stringify(v)); } catch(e){} },
-  del(k){ try { localStorage.removeItem('pmjx_'+k); } catch(e){} }
+  get(k){ try { const v = localStorage.getItem('pmjx_'+k) ?? sessionStorage.getItem('pmjx_'+k); return v ? JSON.parse(v) : null; } catch(e){ return null; } },
+  set(k,v,keep=true){ try { (keep ? localStorage : sessionStorage).setItem('pmjx_'+k, JSON.stringify(v)); (keep ? sessionStorage : localStorage).removeItem('pmjx_'+k); } catch(e){} },
+  del(k){ try { localStorage.removeItem('pmjx_'+k); sessionStorage.removeItem('pmjx_'+k); } catch(e){} }
 };
-const num = x => { const n = parseFloat(x); return isNaN(n) ? 0 : n; };
+const num = x => { const n = parseFloat(x); return isFinite(n) ? n : 0; };
 const R = n => '₹' + num(n).toLocaleString('en-IN', {maximumFractionDigits:2});
 const R0 = n => '₹' + Math.round(num(n)).toLocaleString('en-IN');
-const d10 = s => String(s||'').slice(0,10);
-const today = () => new Date().toLocaleDateString('en-CA');
-const ym = s => String(s||'').slice(0,7);
-const monthName = m => { if(!m) return 'All months'; const [y,mo] = m.split('-'); return new Date(+y, +mo-1, 1).toLocaleDateString('en-IN',{month:'short',year:'numeric'}); };
+const d10 = s => String(s ?? '').slice(0,10);
+const ym = s => { const x = String(s ?? '').slice(0,7); return /^\d{4}-\d\d$/.test(x) ? x : ''; };
+const today = () => { const d = new Date(); return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0'); };
+const monthName = m => { if(!m) return 'All months'; const [y,mo] = m.split('-'); const d = new Date(+y, +mo-1, 1); return isNaN(d) ? m : d.toLocaleDateString('en-IN',{month:'short',year:'numeric'}); };
 const fmtDate = s => { s = d10(s); if(!/^\d{4}-\d\d-\d\d$/.test(s)) return s; const [y,m,d]=s.split('-'); return d+'-'+m+'-'+y; };
-const safeId = id => /^[\w-]{10,}$/.test(id||'') ? id : '';
-const statusSpan = s => el('span',{class:'st st-'+(s||'Pending').replace(/\W/g,''), text:s||'Pending'});
-function setStatus(t){ $('#stMsg').textContent = t || 'Ready'; }
+const safeId = id => /^[\w-]{10,}$/.test(String(id||'')) ? String(id) : '';
+const stCls = s => 'st st-' + String(s||'Pending').replace(/\W/g,'');
+const statusSpan = s => el('span',{class:stCls(s), text:s||'Pending', tip:ST_TIP[s]||''});
+const isStaff = () => S.session && (S.session.role === 'acct' || S.session.role === 'owner');
+const isOwner = () => S.session && S.session.role === 'owner';
+function setStatus(t){ const m = $('#stMsg'); if (m) m.textContent = t || 'Ready'; }
+const appLink = () => location.origin + location.pathname;
+
+/* ======================= TOOLTIPS ======================= */
+(function tooltips(){
+  const tip = $('#tip'); let timer = null, target = null, lp = null;
+  const hide = () => { clearTimeout(timer); timer = null; target = null; tip.classList.add('hidden'); };
+  const show = t => {
+    const txt = t.getAttribute('data-tip'); if (!txt || !document.body.contains(t)) return;
+    tip.textContent = txt; tip.classList.remove('hidden');
+    const r = t.getBoundingClientRect(), w = tip.offsetWidth, h = tip.offsetHeight;
+    let x = Math.min(Math.max(4, r.left + 6), innerWidth - w - 4);
+    let y = r.bottom + 6; if (y + h > innerHeight - 4) y = Math.max(4, r.top - h - 6);
+    tip.style.left = x + 'px'; tip.style.top = y + 'px';
+  };
+  // After a click, no tip until the mouse really moves (no tip pops up on the new screen).
+  let quiet = false, qx = 0, qy = 0;
+  document.addEventListener('mousedown', e => { quiet = true; qx = e.clientX; qy = e.clientY; hide(); }, true);
+  document.addEventListener('mousemove', e => { if (quiet && Math.abs(e.clientX - qx) + Math.abs(e.clientY - qy) > 6) quiet = false; }, true);
+  document.addEventListener('mouseover', e => {
+    if (quiet) return;
+    const t = e.target.closest && e.target.closest('[data-tip]');
+    if (t === target) return; hide(); if (!t) return;
+    target = t; timer = setTimeout(() => { if (!quiet) show(t); }, 450);
+  });
+  document.addEventListener('mouseout', e => { if (target && !(e.relatedTarget && target.contains(e.relatedTarget))) hide(); });
+  ['keydown','wheel'].forEach(ev => document.addEventListener(ev, hide, true));
+  window.addEventListener('scroll', hide, true);
+  document.addEventListener('touchstart', e => {
+    const t = e.target.closest && e.target.closest('[data-tip]'); clearTimeout(lp); if (!t) return;
+    lp = setTimeout(() => { show(t); setTimeout(hide, 2600); }, 550);
+  }, {passive:true});
+  ['touchend','touchmove','touchcancel'].forEach(ev => document.addEventListener(ev, () => clearTimeout(lp), {passive:true}));
+})();
 
 /* ======================= API ======================= */
 let busy = 0;
 async function api(action, payload={}, auth){
   if (!SCRIPT_URL || SCRIPT_URL.indexOf('PASTE_') === 0) throw new Error('App is not connected. Put the Web app URL in index.html (SCRIPT_URL).');
+  if (navigator.onLine === false) throw new Error('No internet. Connect and try again.');
   busy++; document.body.classList.add('wait'); setStatus('Working...');
+  const ctl = ('AbortController' in window) ? new AbortController() : null;
+  const tm = setTimeout(() => ctl && ctl.abort(), FETCH_TIMEOUT);
   try {
     const body = JSON.stringify(Object.assign({action, auth: auth || authObj()}, payload));
-    const res = await fetch(SCRIPT_URL, {method:'POST', body, headers:{'Content-Type':'text/plain;charset=utf-8'}, redirect:'follow'});
-    if (!res.ok) throw new Error('Server error ' + res.status);
-    const j = await res.json();
-    if (!j.ok) throw new Error(j.error || 'Server error');
+    const res = await fetch(SCRIPT_URL, {method:'POST', body, headers:{'Content-Type':'text/plain;charset=utf-8'}, redirect:'follow', signal: ctl ? ctl.signal : undefined});
+    if (!res.ok) throw new Error('Server error ' + res.status + '. Try again.');
+    let j; try { j = await res.json(); } catch(e){ throw new Error('Server did not answer correctly. The server link or its access may be wrong.'); }
+    if (!j || !j.ok) throw new Error((j && j.error) || 'Server error');
     return j;
   } catch(e) {
+    if (e && e.name === 'AbortError') throw new Error('Server is too slow. Check internet and try again.');
     if (e instanceof TypeError) throw new Error('No connection to server. Check internet and try again.');
     throw e;
   } finally {
-    busy--; if (!busy) { document.body.classList.remove('wait'); setStatus('Ready'); }
+    clearTimeout(tm); busy--;
+    if (busy <= 0) { busy = 0; document.body.classList.remove('wait'); setStatus('Ready'); }
   }
 }
 function authObj(){
   const s = S.session; if (!s) return {};
-  return s.role === 'acct' ? {role:'acct', pin:s.pin} : {role:'branch', branchId:s.branchId, pin:s.pin, person:s.person};
+  return s.role === 'branch' ? {role:'branch', branchId:s.branchId, pin:s.pin, person:s.person} : {role:s.role, pin:s.pin};
 }
 
 /* ======================= DIALOGS ======================= */
-function dialog({title, body, buttons, wide, onClose}){
+function dialog({title, body, buttons, wide, noClose}){
   return new Promise(resolve => {
     const ov = el('div',{class:'overlay'});
-    const close = v => { ov.remove(); document.removeEventListener('keydown', key); if (onClose) onClose(v); resolve(v); };
-    const btns = buttons.map((b,i) => el('button',{class:'btn'+(b.def?' def':''), text:b.label, onclick: async () => {
-      if (b.action) { const r = await b.action(); if (r === false) return; close(r === undefined ? b.value : r); }
-      else close(b.value);
-    }}));
+    let done = false;
+    const close = v => { if (done) return; done = true; ov.remove(); document.removeEventListener('keydown', key); resolve(v); };
+    const btns = buttons.map(b => {
+      const bt = el('button',{class:'btn'+(b.def?' def':''), text:b.label, tip:b.tip});
+      bt.onclick = async () => {
+        if (b.action) {
+          ov.querySelectorAll('.dbtns .btn').forEach(x => x.disabled = true);
+          let r; try { r = await b.action(); } catch(e){ r = false; await err(e); }
+          ov.querySelectorAll('.dbtns .btn').forEach(x => x.disabled = false);
+          if (r === false) return; close(r === undefined ? b.value : r);
+        } else close(b.value);
+      };
+      return bt;
+    });
     const w = el('div',{class:'win dlg'+(wide?' wide':''), role:'dialog', 'aria-modal':'true'},
-      el('div',{class:'title'}, el('span',{class:'t', text:title}), el('button',{class:'btn tbtn', text:'×', 'aria-label':'Close', onclick:()=>close(null)})),
+      el('div',{class:'title'}, el('span',{class:'t', text:title}), noClose ? null : el('button',{class:'btn tbtn', text:'×', 'aria-label':'Close', tip:'Close', onclick:()=>close(null)})),
       el('div',{class:'dbody'}, body),
       el('div',{class:'dbtns'}, btns));
-    ov.append(w);
-    $('#dlgRoot').append(ov);
-    const key = e => { if (e.key === 'Escape') close(null); };
+    ov.append(w); $('#dlgRoot').append(ov);
+    const key = e => { if (e.key === 'Escape' && !noClose && $('#dlgRoot').lastChild === ov) close(null); };
     document.addEventListener('keydown', key);
-    const first = w.querySelector('.dbody input,.dbody select,.dbody textarea') || w.querySelector('.btn.def') || btns[0];
-    setTimeout(()=> first && first.focus(), 30);
+    const first = w.querySelector('.dbody input:not([type=checkbox]),.dbody select,.dbody textarea') || w.querySelector('.btn.def') || btns[0];
+    if (!matchMedia('(pointer:coarse)').matches || first.tagName === 'BUTTON') setTimeout(() => first && first.focus(), 30);
   });
 }
+function iconEl(name){ const s = document.createElementNS('http://www.w3.org/2000/svg','svg'); s.setAttribute('class','mi'); s.setAttribute('width','32'); s.setAttribute('height','32'); const u = document.createElementNS('http://www.w3.org/2000/svg','use'); u.setAttribute('href','#i-'+name); s.append(u); return s; }
 function msg(text, title='PMJ Expense Desk', icon='info'){
-  return dialog({title, body: el('div',{class:'msg'}, iconEl(icon), el('div',{style:'white-space:pre-line', text})),
-    buttons:[{label:'OK', value:true, def:true}]});
+  return dialog({title, body: el('div',{class:'msg'}, iconEl(icon), el('div',{style:'white-space:pre-line', text:String(text)})), buttons:[{label:'OK', value:true, def:true}]});
 }
 function ask(text, title='Confirm', icon='q', yes='Yes', no='No'){
-  return dialog({title, body: el('div',{class:'msg'}, iconEl(icon), el('div',{style:'white-space:pre-line', text})),
+  return dialog({title, body: el('div',{class:'msg'}, iconEl(icon), el('div',{style:'white-space:pre-line', text:String(text)})),
     buttons:[{label:yes, value:true, def:true},{label:no, value:false}]}).then(v => v === true);
 }
-function iconEl(name){ const s = document.createElementNS('http://www.w3.org/2000/svg','svg'); s.setAttribute('class','mi'); s.setAttribute('width','32'); s.setAttribute('height','32'); const u = document.createElementNS('http://www.w3.org/2000/svg','use'); u.setAttribute('href','#i-'+name); s.append(u); return s; }
 const err = e => msg(e && e.message ? e.message : String(e), 'Error', 'err');
+
+/* crash guard: never leave a blank screen */
+let lastCrash = 0;
+function crash(e){
+  console.error(e);
+  if (Date.now() - lastCrash < 3000) return; lastCrash = Date.now();
+  setStatus('Error: ' + (e && e.message ? e.message : e));
+  if (!$('#dlgRoot').childElementCount) msg('Something went wrong on this screen.\n' + (e && e.message ? e.message : e) + '\n\nClick Refresh. If it does not help, close and open the app again.', 'Error', 'err');
+}
+window.addEventListener('error', e => crash(e.error || e.message));
+window.addEventListener('unhandledrejection', e => crash(e.reason));
 
 /* ======================= LISTVIEW ======================= */
 function listview(id, cols, rows, opt={}){
@@ -288,399 +388,464 @@ function listview(id, cols, rows, opt={}){
         return x < y ? -st.dir : x > y ? st.dir : 0; });
     }
   }
+  const able = opt.checkable || (() => true);
   const head = el('tr');
   if (opt.check) {
-    const all = el('input',{type:'checkbox', class:'chk', title:'Select all', onclick:e => { e.stopPropagation();
-      data.filter(opt.checkable || (()=>true)).forEach(r => e.target.checked ? opt.sel.add(r.ID) : opt.sel.delete(r.ID)); opt.rerender(); }});
-    const able = data.filter(opt.checkable || (()=>true));
-    all.checked = able.length > 0 && able.every(r => opt.sel.has(r.ID));
-    head.append(el('th',{style:'width:24px'}, all));
+    const all = el('input',{type:'checkbox', class:'chk', tip:'Select all rows in this list.', onclick:e => { e.stopPropagation();
+      data.filter(able).forEach(r => e.target.checked ? opt.sel.add(r.ID) : opt.sel.delete(r.ID)); opt.rerender(); }});
+    const ab = data.filter(able); all.checked = ab.length > 0 && ab.every(r => opt.sel.has(r.ID));
+    head.append(el('th',{style:'width:28px'}, all));
   }
-  cols.forEach(c => head.append(el('th',{class:c.num?'num':null, title:'Sort', onclick:()=>{
+  cols.forEach(c => head.append(el('th',{class:[c.num?'num':'', c.mh?'mh':''].join(' ').trim() || null, tip: c.tip || ('Click to sort by ' + (c.label || 'this column') + '.'), onclick:()=>{
     if (st.key === c.key) st.dir = -st.dir; else { st.key = c.key; st.dir = c.num ? -1 : 1; } opt.rerender(); }},
-    c.label + (st.key === c.key ? (st.dir > 0 ? ' ▲' : ' ▼') : ''))));
+    (c.label || '') + (st.key === c.key ? (st.dir > 0 ? ' ▲' : ' ▼') : ''))));
   const tb = el('tbody');
-  if (!data.length) tb.append(el('tr',{}, el('td',{class:'empty', colspan: cols.length + (opt.check?1:0), text: opt.empty || 'No entries'})));
-  data.forEach(r => {
-    const tr = el('tr',{class: opt.check && opt.sel.has(r.ID) ? 'sel' : null, onclick: () => opt.onRow && opt.onRow(r)});
+  const total = cols.length + (opt.check ? 1 : 0);
+  if (!data.length) tb.append(el('tr',{}, el('td',{class:'empty', colspan: total, text: opt.empty || 'No entries'})));
+  const LIMIT = opt.max || 600;
+  data.slice(0, LIMIT).forEach(r => {
+    const tr = el('tr',{class: opt.check && opt.sel.has(r.ID) ? 'sel' : null, tip: opt.rowTip || null, onclick: () => { try { opt.onRow && opt.onRow(r); } catch(e){ crash(e); } }});
     if (opt.check) {
-      const can = (opt.checkable || (()=>true))(r);
-      const cb = el('input',{type:'checkbox', class:'chk', disabled: !can, onclick:e => { e.stopPropagation(); e.target.checked ? opt.sel.add(r.ID) : opt.sel.delete(r.ID); opt.rerender(); }});
+      const can = able(r);
+      const cb = el('input',{type:'checkbox', class:'chk', disabled: !can, tip: can ? 'Select this row.' : 'This row cannot be selected.', onclick:e => { e.stopPropagation(); e.target.checked ? opt.sel.add(r.ID) : opt.sel.delete(r.ID); opt.rerender(); }});
       cb.checked = opt.sel.has(r.ID);
       tr.append(el('td',{onclick:e=>e.stopPropagation()}, cb));
     }
     cols.forEach(c => {
-      const v = c.render ? c.render(r) : (c.fmt ? c.fmt(r[c.key], r) : r[c.key]);
-      const td = el('td',{class:c.num?'num':null});
-      if (v && v.nodeType) td.append(v); else td.textContent = v ?? '';
-      if (!c.render && typeof v === 'string') td.title = v;
+      let v; try { v = c.render ? c.render(r) : (c.fmt ? c.fmt(r[c.key], r) : r[c.key]); } catch(e){ v = '?'; }
+      const td = el('td',{class:[c.num?'num':'', c.mh?'mh':''].join(' ').trim() || null});
+      if (v && v.nodeType) td.append(v); else { td.textContent = v ?? ''; if (!opt.rowTip && String(v ?? '').length > 25) td.title = String(v); }
       tr.append(td);
     });
     tb.append(tr);
   });
+  if (data.length > LIMIT) tb.append(el('tr',{}, el('td',{class:'empty', colspan: total, text:'Showing first ' + LIMIT + ' of ' + data.length + '. Use the filters, or Export to Excel for all.'})));
   const t = el('table',{class:'lv'}, el('thead',{}, head), tb);
   if (opt.foot) {
     const fr = el('tr'); if (opt.check) fr.append(el('td'));
-    cols.forEach(c => fr.append(el('td',{class:c.num?'num':null, text: opt.foot[c.key] ?? ''})));
+    cols.forEach(c => fr.append(el('td',{class:[c.num?'num':'', c.mh?'mh':''].join(' ').trim() || null, text: opt.foot[c.key] ?? ''})));
     t.append(el('tfoot',{}, fr));
   }
   return el('div',{class:'lvwrap'}, t);
 }
-const barCell = (v, max) => el('div',{class:'barbox'}, el('div',{class:'bar', style:'width:'+(max>0? Math.max(1, Math.round(v/max*100)) : 0)+'%'}));
+const barCell = (v, max) => el('div',{class:'barbox'}, el('div',{class:'bar', style:'width:'+(max>0 && v>0 ? Math.max(1, Math.round(v/max*100)) : 0)+'%'}));
 
-/* ======================= LOGIN ======================= */
-function showLogin(){
+/* ======================= LOG ON ======================= */
+function roleSel(){ const r = document.querySelector('input[name=role]:checked'); return r ? r.value : 'branch'; }
+function showLogin(note){
   $('#appView').classList.add('hidden'); $('#loginView').classList.remove('hidden');
-  const sel = $('#lgBranch'); sel.replaceChildren(...S.branches.map(b => el('option',{value:b.id, text:b.name})));
+  const sel = $('#lgBranch');
+  sel.replaceChildren(...(S.branches.length ? S.branches.map(b => el('option',{value:b.id, text:b.name})) : [el('option',{value:'', text:'(no branch list - click Reload)'})]));
   const last = store.get('last') || {};
-  if (last.branchId && S.branches.some(b => b.id === last.branchId)) sel.value = last.branchId;
+  const qb = new URLSearchParams(location.search).get('b');
+  const pick = (qb && S.branches.some(b => b.id === qb)) ? qb : last.branchId;
+  if (pick && S.branches.some(b => b.id === pick)) sel.value = pick;
   $('#lgName').value = last.person || '';
-  if (last.role) document.querySelector('input[name=role][value='+last.role+']').checked = true;
+  const role = qb ? 'branch' : (last.role || 'branch');
+  const rb = document.querySelector('input[name=role][value="'+role+'"]'); if (rb) rb.checked = true;
+  $('#lgRemember').checked = last.remember !== false;
   roleToggle(); $('#lgPin').value = '';
-  setTimeout(()=> { const n = $('#lgName'); (n.classList.contains('hidden') || n.value ? $('#lgPin') : n).focus(); }, 50);
+  $('#lgNote').textContent = note || '';
+  showInstall();
+  setTimeout(() => { const n = $('#lgName'); (n.classList.contains('hidden') || n.value ? $('#lgPin') : n).focus(); }, 60);
 }
-function roleToggle(){
-  const acct = document.querySelector('input[name=role]:checked').value === 'acct';
-  document.querySelectorAll('.bOnly').forEach(x => x.classList.toggle('hidden', acct));
-}
+function roleToggle(){ const b = roleSel() === 'branch'; document.querySelectorAll('.bOnly').forEach(x => x.classList.toggle('hidden', !b)); }
 document.querySelectorAll('input[name=role]').forEach(r => r.addEventListener('change', roleToggle));
 $('#lgPin').addEventListener('keydown', e => { if (e.key === 'Enter') $('#lgOk').click(); });
+$('#lgName').addEventListener('keydown', e => { if (e.key === 'Enter') $('#lgPin').focus(); });
 $('#lgReload').onclick = () => location.reload();
+let loggingOn = false;
 $('#lgOk').onclick = async () => {
-  const role = document.querySelector('input[name=role]:checked').value;
-  const pin = $('#lgPin').value.trim();
-  if (!pin) return msg('Type the PIN.', 'Log On', 'warn');
+  if (loggingOn) return;
+  const role = roleSel(), pin = $('#lgPin').value.trim(), remember = $('#lgRemember').checked;
+  if (!/^\d{4,8}$/.test(pin)) return msg('Type your PIN (4 to 8 digits).', 'Log On', 'warn');
   let auth;
-  if (role === 'acct') auth = {role:'acct', pin};
-  else {
+  if (role === 'branch') {
     const person = $('#lgName').value.trim();
-    if (!$('#lgBranch').value) return msg('No branch found. Ask the accountant to add branches.', 'Log On', 'warn');
+    if (!$('#lgBranch').value) return msg('No branch list. Check internet and click Reload.', 'Log On', 'warn');
     if (!person) return msg('Type your name.', 'Log On', 'warn');
     auth = {role:'branch', branchId:$('#lgBranch').value, pin, person};
-  }
+  } else auth = {role, pin};
+  loggingOn = true; $('#lgOk').disabled = true;
   try {
     const r = await api('login', {}, auth);
-    S.session = Object.assign({}, auth, r.role === 'branch' ? {branchName:r.branchName} : {});
-    store.set('session', S.session);
-    store.set('last', {role, branchId: auth.branchId, person: auth.person});
+    S.session = Object.assign({}, auth, r.role === 'branch' ? {branchName:r.branchName} : {}, {remember});
+    store.set('last', {role, branchId: auth.branchId || (store.get('last')||{}).branchId, person: auth.person || (store.get('last')||{}).person, remember});
+    if (r.mustChangePin) {
+      const ok = await forceOwnerPin();
+      if (!ok) { S.session = null; return; }
+    }
+    store.set('session', S.session, remember);
     startApp();
   } catch(e){ err(e); }
+  finally { loggingOn = false; $('#lgOk').disabled = false; }
 };
+
+async function forceOwnerPin(){
+  const p1 = el('input',{type:'password', inputmode:'numeric', maxlength:'8', tip:'New Owner PIN: 4 to 8 digits. Do not use 1111.'});
+  const p2 = el('input',{type:'password', inputmode:'numeric', maxlength:'8', tip:'Type the same PIN again.'});
+  const r = await dialog({title:'Set your Owner PIN', noClose:true, body: el('div',{},
+    el('div',{class:'msg', style:'margin-bottom:10px'}, iconEl('key'), el('div',{text:'This is the first Owner log on.\nSet a new secret Owner PIN now.\nDo not give it to anyone.', style:'white-space:pre-line'})),
+    el('div',{class:'grid', style:'grid-template-columns:110px 1fr'}, el('label',{text:'New PIN:'}), p1, el('label',{text:'Type again:'}), p2)),
+    buttons:[{label:'Save PIN', def:true, tip:'Save the new Owner PIN.', action: async () => {
+      if (!/^\d{4,8}$/.test(p1.value)) { await msg('PIN must be 4 to 8 digits.', 'PIN', 'warn'); return false; }
+      if (p1.value !== p2.value) { await msg('The two PINs are not the same.', 'PIN', 'warn'); return false; }
+      await api('setPin', {target:'owner', newPin:p1.value});
+      S.session.pin = p1.value; return true; }},
+      {label:'Cancel', value:false, tip:'Do not log on now.'}]});
+  if (r === true) await msg('Owner PIN saved.\nNOTE: Write it in a safe place.', 'PIN', 'info');
+  return r === true;
+}
 
 /* ======================= APP SHELL ======================= */
 function startApp(){
   $('#loginView').classList.add('hidden'); $('#appView').classList.remove('hidden');
   const s = S.session;
-  $('#stUser').textContent = s.role === 'acct' ? 'Accountant' : (s.branchName + ' / ' + s.person);
-  $('#winTitle').textContent = 'PMJ Expense Desk - ' + (s.role === 'acct' ? 'Accountant' : s.branchName);
-  S.tab = s.role === 'acct' ? 'dash' : 'newexp';
-  S.sel.clear();
+  $('#stUser').textContent = s.role === 'branch' ? (s.branchName + ' / ' + s.person) : ROLE[s.role];
+  $('#winTitle').textContent = 'PMJ Expense Desk - ' + (s.role === 'branch' ? s.branchName : ROLE[s.role]);
+  S.tab = s.role === 'branch' ? 'newexp' : 'dash';
+  S.sel.clear(); S.my = null; S.all = null; S.bills = [];
+  render();
   refresh();
 }
+let refreshing = false;
 async function refresh(silent){
+  if (!S.session || refreshing) return;
+  refreshing = true;
   try {
-    if (S.session.role === 'acct') S.all = await api('allData');
-    else S.my = await api('myData');
-    S.lastSync = new Date();
-    $('#stSync').textContent = 'Updated ' + S.lastSync.toLocaleTimeString('en-IN',{hour:'2-digit',minute:'2-digit'});
+    if (isStaff()) { S.all = await api('allData'); if (S.all.limit != null) CFG.limit = num(S.all.limit); }
+    else { S.my = await api('myData'); if (S.my.limit != null) CFG.limit = num(S.my.limit); }
+    S.lastSync = Date.now();
+    $('#stSync').textContent = 'Updated ' + new Date().toLocaleTimeString('en-IN',{hour:'2-digit',minute:'2-digit'});
   } catch(e){
-    if (/PIN|not found|not active/i.test(e.message)) { await msg(e.message + '\nPlease log on again.', 'Log On', 'warn'); return signOut(true); }
-    if (!silent) err(e);
-  }
+    if (/PIN|stopped|not found|log on|Too many/i.test(e.message)) {
+      refreshing = false;
+      await msg(e.message + '\nPlease log on again.', 'Log On', 'warn');
+      return signOut(true);
+    }
+    if (!silent) err(e); else setStatus('Not updated: ' + e.message);
+  } finally { refreshing = false; }
   render();
 }
+document.addEventListener('visibilitychange', () => { if (!document.hidden && S.session && Date.now() - S.lastSync > 90000 && !$('#dlgRoot').childElementCount) refresh(true); });
 async function signOut(force){
   if (!force && !(await ask('Sign out of PMJ Expense Desk?', 'Sign out'))) return;
-  S.session = null; S.my = null; S.all = null; store.del('session'); showLogin();
+  S.session = null; S.my = null; S.all = null; S.bills = []; store.del('session'); showLogin();
 }
 $('#btnX').onclick = () => signOut();
-$('#btnHelp').onclick = () => msg(S.session && S.session.role === 'acct'
-  ? 'ACCOUNTANT\n\n1. Dashboard: totals for the filter you select.\n2. Expenses: click a row to see bills and approve, query, reject or mark paid.\n3. Tick boxes to approve many entries at once.\n4. Export to Excel: exports the current filter.\n5. Branches: add a branch or change its PIN.\n\nFlags:\nNO BILL = no bill attached.\nDUP? = same branch, date and amount as another entry.'
-  : 'BRANCH\n\n1. New Expense: fill the form, attach bill photos or PDF, then Submit.\n2. Advance Request: ask money before you spend.\n3. My Entries: see status and remarks from the accountant.\n\nNOTE: Status "Query" means the accountant needs more data. Read the remark.', 'Help', 'info');
+$('#btnHelp').onclick = () => showHelp();
 
 function tabsFor(){
-  return S.session.role === 'acct'
-    ? [['dash','Dashboard'],['exp','Expenses'],['adv','Advances'],['br','Branches'],['set','Settings']]
-    : [['newexp','New Expense'],['newadv','Advance Request'],['mine','My Entries']];
+  if (!S.session) return [];
+  if (S.session.role === 'branch') return [['newexp','New Expense','Send a new expense with bills.'],['newadv','Advance Request','Ask for money before you spend.'],['mine','My Entries','See your entries, status and remarks.']];
+  const t = [['dash','Dashboard','Totals and summary for the filter.'],['exp','Expenses','All expenses. Click a row to check and approve.'],['adv','Advances','Advance requests from branches.'],['br','Branches', isOwner() ? 'Add branches, set PINs, share the app link.' : 'Branch list and app link to share.'],['set','Settings', isOwner() ? 'PINs, approval limit, security.' : 'App info and sign out.']];
+  if (isOwner()) t.splice(4, 0, ['log','Log','Every action: who, when, what changed.']);
+  return t;
 }
 function render(){
-  const tabs = $('#tabs'); tabs.replaceChildren();
-  tabsFor().forEach(([k,l]) => {
-    let label = l;
-    if (S.session.role === 'acct' && S.all) {
-      if (k === 'exp') { const n = S.all.expenses.filter(x => x.Status === 'Pending').length; if (n) label += ' ('+n+')'; }
-      if (k === 'adv') { const n = S.all.advances.filter(x => x.Status === 'Pending').length; if (n) label += ' ('+n+')'; }
-    }
-    tabs.append(el('button',{class:'tab'+(S.tab===k?' on':''), text:label, onclick:()=>{ S.tab = k; render(); }}));
-  });
-  renderToolbar();
-  const p = $('#panel'); p.replaceChildren();
-  const fn = {newexp:viewNewExp, newadv:viewNewAdv, mine:viewMine, dash:viewDash, exp:viewExp, adv:viewAdv, br:viewBranches, set:viewSettings}[S.tab];
-  if (fn) p.append(fn());
+  try {
+    const tabs = $('#tabs'); tabs.replaceChildren();
+    tabsFor().forEach(([k,l,tip]) => {
+      let label = l;
+      if (isStaff() && S.all) {
+        if (k === 'exp') { const n = S.all.expenses.filter(x => x.Status === 'Pending' || (isOwner() && x.Status === 'Owner Review')).length; if (n) label += ' ('+n+')'; }
+        if (k === 'adv') { const n = S.all.advances.filter(x => x.Status === 'Pending' || (isOwner() && x.Status === 'Owner Review')).length; if (n) label += ' ('+n+')'; }
+      }
+      tabs.append(el('button',{class:'tab'+(S.tab===k?' on':''), role:'tab', text:label, tip, onclick:()=>{ S.tab = k; S.sel.clear(); render(); $('#panel').scrollTop = 0; }}));
+    });
+    const on = tabs.querySelector('.tab.on'); if (on && on.scrollIntoView) on.scrollIntoView({block:'nearest', inline:'nearest'});
+    renderToolbar();
+    const p = $('#panel');
+    const fn = {newexp:viewNewExp, newadv:viewNewAdv, mine:viewMine, dash:viewDash, exp:viewExp, adv:viewAdv, br:viewBranches, log:viewLog, set:viewSettings}[S.tab];
+    const node = fn ? fn() : el('div');
+    p.replaceChildren(node);
+  } catch(e) {
+    console.error(e);
+    $('#panel').replaceChildren(el('div',{class:'warnbox'}, iconEl('err'), el('div',{}, el('b',{text:'This screen has a problem.'}), el('div',{text:String(e && e.message || e)}),
+      el('button',{class:'btn', style:'margin-top:6px', text:'Refresh', tip:'Load the data again.', onclick:()=>refresh()}))));
+  }
 }
 
 /* ======================= TOOLBAR ======================= */
 function renderToolbar(){
   const tb = $('#toolbar'); tb.replaceChildren();
-  tb.append(el('button',{class:'btn sm', text:'⟳ Refresh', onclick:()=>refresh()}));
-  if (S.session.role !== 'acct' || !S.all) return;
-  tb.append(el('button',{class:'btn sm', text:'▦ Export to Excel', onclick:exportExcel}), el('span',{class:'sep'}));
+  tb.append(el('button',{class:'btn sm', text:'⟳ Refresh', tip:'Load the newest data from the server.', onclick:()=>refresh()}));
+  tb.append(el('button',{class:'btn sm instBtn hidden', text:'⬇ Install', tip:'Install this app on this device (home screen / desktop).', onclick:doInstall}));
+  if (!isStaff() || !S.all) { showInstall(); return; }
+  tb.append(el('button',{class:'btn sm', text:'▦ Export to Excel', tip:'Download an Excel file of what the filters show.\nSheets: Expenses, Advances, Branch Summary, Category Summary, Info.', onclick:exportExcel}));
   if (['dash','exp','adv'].includes(S.tab)) {
-    const brSel = el('select',{onchange:e=>{S.f.branch=e.target.value; S.sel.clear(); render();}},
-      el('option',{value:'', text:'All branches'}), S.all.branches.map(b => el('option',{value:b.id, text:b.name + (b.active==='No'?' (off)':'')})));
+    tb.append(el('span',{class:'sep'}));
+    const brSel = el('select',{tip:'Show only one branch.', onchange:e=>{S.f.branch=e.target.value; S.sel.clear(); render();}},
+      el('option',{value:'', text:'All branches'}), S.all.branches.map(b => el('option',{value:b.id, text:b.name + (b.active==='No'?' (stopped)':'')})));
     brSel.value = S.f.branch;
     const months = [...new Set([...S.all.expenses.map(x=>ym(x.ExpenseDate)), ...S.all.advances.map(x=>ym(x.RequestedAt)), ym(today())])].filter(Boolean).sort().reverse();
-    const mSel = el('select',{onchange:e=>{S.f.month=e.target.value; S.sel.clear(); render();}},
+    const mSel = el('select',{tip:'Show only one month (by expense date).', onchange:e=>{S.f.month=e.target.value; S.sel.clear(); render();}},
       el('option',{value:'', text:'All months'}), months.map(m => el('option',{value:m, text:monthName(m)})));
     mSel.value = S.f.month;
     tb.append(el('label',{}, 'Branch:', brSel), el('label',{}, 'Month:', mSel));
     if (S.tab !== 'dash') {
-      const sts = S.tab === 'adv' ? ADV_ST : EXP_ST;
-      const sSel = el('select',{onchange:e=>{S.f.status=e.target.value; S.sel.clear(); render();}},
-        el('option',{value:'', text:'All status'}), el('option',{value:'open', text:'Open (Pending+Query)'}), sts.map(s => el('option',{value:s, text:s})));
+      const sts = S.tab === 'adv' ? STATUSES.filter(s => s !== 'Query') : STATUSES;
+      const sSel = el('select',{tip:'Show only one status.', onchange:e=>{S.f.status=e.target.value; S.sel.clear(); render();}},
+        el('option',{value:'', text:'All status'}), el('option',{value:'open', text:'Open (to do)'}), sts.map(s => el('option',{value:s, text:s})));
       sSel.value = S.f.status;
-      const q = el('input',{type:'search', placeholder:'Search...', value:S.f.q, style:'width:150px'});
-      let t; q.addEventListener('input', () => { clearTimeout(t); t = setTimeout(()=>{ S.f.q = q.value; const pos = q.selectionStart; render(); const nq = $('#toolbar input[type=search]'); if (nq){ nq.focus(); try{nq.setSelectionRange(pos,pos);}catch(e){} } }, 250); });
+      const q = el('input',{type:'search', placeholder:'Search...', value:S.f.q, style:'width:160px', tip:'Search ref, branch, name, category, description, vendor, bill no, amount.'});
+      let t; q.addEventListener('input', () => { clearTimeout(t); t = setTimeout(()=>{ S.f.q = q.value; const pos = q.selectionStart; render(); const nq = $('#toolbar input[type=search]'); if (nq){ nq.focus(); try{nq.setSelectionRange(pos,pos);}catch(e){} } }, 300); });
       tb.append(el('label',{}, 'Status:', sSel), q);
     }
+    if (S.f.branch || S.f.month || S.f.status || S.f.q) tb.append(el('button',{class:'btn sm', text:'✖ Clear filters', tip:'Show everything again.', onclick:()=>{ S.f = {branch:'',month:'',status:'',q:''}; S.sel.clear(); render(); }}));
   }
+  showInstall();
 }
 
 /* ======================= FILTERS & CALCS ======================= */
-function filtExp(list, {ignoreStatus}={}){
-  const f = S.f, q = f.q.trim().toLowerCase();
+const openSt = (x, adv) => adv ? (x.Status === 'Pending' || x.Status === 'Owner Review') : (x.Status === 'Pending' || x.Status === 'Query' || x.Status === 'Owner Review');
+function filtExp(list, o={}){
+  const f = S.f, q = String(f.q||'').trim().toLowerCase();
   return list.filter(x =>
-    (!f.branch || x.BranchID === f.branch) &&
-    (!f.month || ym(x.ExpenseDate) === f.month) &&
-    (ignoreStatus || !f.status || (f.status === 'open' ? (x.Status==='Pending'||x.Status==='Query') : x.Status === f.status)) &&
-    (!q || [x.ID,x.Branch,x.SubmittedBy,x.Category,x.Description,x.Vendor,x.BillNo,x.Remark,x.Total].join(' ').toLowerCase().includes(q)));
+    (!f.branch || x.BranchID === f.branch) && (!f.month || ym(x.ExpenseDate) === f.month) &&
+    (o.ignoreStatus || !f.status || (f.status === 'open' ? openSt(x) : x.Status === f.status)) &&
+    (!q || [x.ID,x.Branch,x.SubmittedBy,x.Category,x.Description,x.Vendor,x.BillNo,x.Remark,x.Total,x.Status].join(' ').toLowerCase().includes(q)));
 }
-function filtAdv(list, {ignoreStatus}={}){
-  const f = S.f, q = f.q.trim().toLowerCase();
+function filtAdv(list, o={}){
+  const f = S.f, q = String(f.q||'').trim().toLowerCase();
   return list.filter(x =>
-    (!f.branch || x.BranchID === f.branch) &&
-    (!f.month || ym(x.RequestedAt) === f.month) &&
-    (ignoreStatus || !f.status || (f.status === 'open' ? x.Status==='Pending' : x.Status === f.status)) &&
-    (!q || [x.ID,x.Branch,x.RequestedBy,x.Purpose,x.Remark,x.Amount].join(' ').toLowerCase().includes(q)));
+    (!f.branch || x.BranchID === f.branch) && (!f.month || ym(x.RequestedAt) === f.month) &&
+    (o.ignoreStatus || !f.status || (f.status === 'open' ? openSt(x, true) : x.Status === f.status)) &&
+    (!q || [x.ID,x.Branch,x.RequestedBy,x.Purpose,x.Remark,x.Amount,x.Status].join(' ').toLowerCase().includes(q)));
 }
 const live = x => x.Status !== 'Withdrawn' && x.Status !== 'Rejected';
+const sumBy = (l, k='Total') => l.reduce((s,x)=>s+num(x[k]),0);
 function advBalance(exps, advs, branchId){
-  const given = advs.filter(a => (!branchId || a.BranchID === branchId) && (a.Status === 'Approved' || a.Status === 'Paid')).reduce((s,a)=>s+num(a.ApprovedAmount||a.Amount),0);
-  const spent = exps.filter(e => (!branchId || e.BranchID === branchId) && e.PaidFrom === PAID_FROM[0] && live(e)).reduce((s,e)=>s+num(e.Total),0);
+  const given = advs.filter(a => (!branchId || a.BranchID === branchId) && (a.Status === 'Approved' || a.Status === 'Paid')).reduce((s,a)=>s+num(a.ApprovedAmount !== '' ? a.ApprovedAmount : a.Amount),0);
+  const spent = exps.filter(e => (!branchId || e.BranchID === branchId) && e.PaidFrom === CFG.paidFrom[0] && live(e)).reduce((s,e)=>s+num(e.Total),0);
   return {given, spent, bal: given - spent};
 }
 function dupMap(list){
   const m = {};
-  list.filter(x => x.Status !== 'Withdrawn').forEach(x => {
-    const k1 = x.BranchID+'|'+d10(x.ExpenseDate)+'|'+num(x.Total);
-    m[k1] = (m[k1]||0) + 1;
-    if (String(x.BillNo||'').trim()) { const k2 = 'B|'+String(x.Vendor||'').trim().toLowerCase()+'|'+String(x.BillNo).trim().toLowerCase(); m[k2] = (m[k2]||0) + 1; }
-  });
-  return x => x.Status !== 'Withdrawn' && (m[x.BranchID+'|'+d10(x.ExpenseDate)+'|'+num(x.Total)] > 1 ||
-    (String(x.BillNo||'').trim() && m['B|'+String(x.Vendor||'').trim().toLowerCase()+'|'+String(x.BillNo).trim().toLowerCase()] > 1));
+  const k1 = x => x.BranchID+'|'+d10(x.ExpenseDate)+'|'+num(x.Total);
+  const k2 = x => 'B|'+String(x.Vendor||'').trim().toLowerCase()+'|'+String(x.BillNo||'').trim().toLowerCase();
+  list.filter(x => x.Status !== 'Withdrawn').forEach(x => { m[k1(x)] = (m[k1(x)]||0)+1; if (String(x.BillNo||'').trim()) m[k2(x)] = (m[k2(x)]||0)+1; });
+  return x => x.Status !== 'Withdrawn' && (m[k1(x)] > 1 || (String(x.BillNo||'').trim() !== '' && m[k2(x)] > 1));
 }
 const billIds = x => String(x.BillFileIds||'').split(',').map(s=>s.trim()).filter(Boolean);
 function flags(x, isDup){
   const w = el('span');
-  if (!billIds(x).length) w.append(el('span',{class:'flag', text:'NO BILL'}));
-  if (isDup && isDup(x)) w.append(el('span',{class:'flag', text:'DUP?'}));
+  if (!billIds(x).length) w.append(el('span',{class:'flag', text:'NO BILL', tip:'No bill file is attached.'}));
+  if (isDup && isDup(x)) w.append(el('span',{class:'flag', text:'DUP?', tip:'Possible duplicate: same branch, date and amount, or same vendor and bill no as another entry.'}));
+  if (num(x.Total) > CFG.limit) w.append(el('span',{class:'flag', text:'BIG', tip:'More than the approval limit (' + R0(CFG.limit) + '). Owner must approve.'}));
   return w;
 }
+const branchName = id => ((S.all && S.all.branches.find(b => b.id === id)) || {}).name || id;
 
 /* ======================= BRANCH: NEW EXPENSE ======================= */
 function viewNewExp(){
   const last = store.get('expLast') || {};
   const f = {};
-  const fld = (k, node) => (f[k] = node);
-  const total = el('input',{readonly:true, tabindex:'-1', style:'width:130px;font-weight:bold'});
-  const calc = () => total.value = R(num(f.amount.value) + num(f.gst.value));
+  const total = el('input',{readonly:true, tabindex:'-1', style:'width:140px;font-weight:bold', tip:'Amount + GST. Calculated for you.'});
+  const calc = () => { total.value = R(num(f.amount.value) + num(f.gst.value)); bigNote.classList.toggle('hidden', !(num(f.amount.value) + num(f.gst.value) > CFG.limit)); };
   const approvedAdv = (S.my ? S.my.advances : []).filter(a => a.Status === 'Approved' || a.Status === 'Paid');
-  const advRow = el('div',{class:'row'});
-  const advSel = el('select',{}, el('option',{value:'', text:'(not linked)'}), approvedAdv.slice().reverse().map(a => el('option',{value:a.ID, text:a.ID+' - '+R0(a.ApprovedAmount||a.Amount)+' - '+String(a.Purpose).slice(0,30)})));
-  advRow.append(advSel);
-  const paidFrom = el('select',{}, PAID_FROM.map(p => el('option',{value:p, text:p})));
-  paidFrom.value = last.paidFrom || PAID_FROM[0];
+  const advSel = el('select',{tip:'Link this expense to an approved advance (optional).'}, el('option',{value:'', text:'(not linked)'}),
+    approvedAdv.slice().reverse().map(a => el('option',{value:a.ID, text:a.ID+' - '+R0(a.ApprovedAmount !== '' ? a.ApprovedAmount : a.Amount)+' - '+String(a.Purpose).slice(0,30)})));
+  const paidFrom = el('select',{tip:'Where the money came from.\nFrom advance: money the office gave before.\nOwn money: you paid, office pays you back.\nCompany account: paid by the company directly.'}, CFG.paidFrom.map(p => el('option',{value:p, text:p})));
+  paidFrom.value = CFG.paidFrom.includes(last.paidFrom) ? last.paidFrom : CFG.paidFrom[0];
   const advLbl = el('label',{text:'Advance ref:'});
-  const showAdv = () => { const on = paidFrom.value === PAID_FROM[0]; advLbl.classList.toggle('hidden', !on); advRow.classList.toggle('hidden', !on); };
+  const showAdv = () => { const on = paidFrom.value === CFG.paidFrom[0]; advLbl.classList.toggle('hidden', !on); advSel.classList.toggle('hidden', !on); };
   paidFrom.onchange = showAdv;
   const bal = S.my ? advBalance(S.my.expenses, S.my.advances) : null;
+  const bigNote = el('div',{class:'hint hidden', style:'grid-column:1/-1;color:#c05000', text:'NOTE: More than ' + R0(CFG.limit) + '. The Owner must also approve this expense.'});
 
   const fileIn = el('input',{type:'file', multiple:true, accept:'image/*,application/pdf', class:'hidden'});
   const camIn = el('input',{type:'file', accept:'image/*', capture:'environment', class:'hidden'});
   const fileList = el('div',{class:'files'});
-  const drawFiles = () => {
-    fileList.replaceChildren(...(S.bills.length ? S.bills.map((b,i) => el('div',{class:'f'},
-      el('span',{text: (b.mime==='application/pdf'?'📄 ':'🖼 ') + b.name + '  (' + Math.round(b.size/1024) + ' KB)'}),
-      el('button',{class:'btn sm', text:'Remove', onclick:()=>{ S.bills.splice(i,1); drawFiles(); }})))
-      : [el('span',{class:'hint', text:'No bill attached.'})]));
-  };
+  const drawFiles = () => fileList.replaceChildren(...(S.bills.length ? S.bills.map((b,i) => el('div',{class:'f'},
+      el('span',{text:(b.mime==='application/pdf'?'📄 ':'🖼 ') + b.name + '  (' + Math.max(1, Math.round(b.size/1024)) + ' KB)'}),
+      el('button',{class:'btn sm', text:'Remove', tip:'Remove this file from the expense.', onclick:()=>{ S.bills.splice(i,1); drawFiles(); }})))
+    : [el('span',{class:'hint', text:'No bill attached.'})]));
+  let adding = false;
   const addFiles = async files => {
-    for (const file of files) {
-      if (S.bills.length >= MAX_FILES) { await msg('Max ' + MAX_FILES + ' files for one expense.', 'Bills', 'warn'); break; }
-      try { setStatus('Reading ' + file.name + '...'); S.bills.push(await prepFile(file)); }
-      catch(e){ await msg(file.name + ': ' + e.message, 'Bills', 'warn'); }
-    }
-    setStatus(); drawFiles();
+    if (adding) return; adding = true;
+    try {
+      for (const file of files) {
+        if (S.bills.length >= MAX_FILES) { await msg('Max ' + MAX_FILES + ' files for one expense.', 'Bills', 'warn'); break; }
+        try { setStatus('Reading ' + file.name + '...'); S.bills.push(await prepFile(file)); }
+        catch(e){ await msg((file.name || 'File') + ': ' + e.message, 'Bills', 'warn'); }
+      }
+    } finally { adding = false; setStatus(); drawFiles(); }
   };
-  fileIn.onchange = () => { addFiles([...fileIn.files]); fileIn.value = ''; };
-  camIn.onchange = () => { addFiles([...camIn.files]); camIn.value = ''; };
+  fileIn.onchange = () => { const fl = [...fileIn.files]; fileIn.value = ''; addFiles(fl); };
+  camIn.onchange = () => { const fl = [...camIn.files]; camIn.value = ''; addFiles(fl); };
   drawFiles();
 
+  let sending = false;
   const submit = async () => {
+    if (sending) return;
+    if (adding) return msg('Wait. The bill is still loading.', 'New Expense', 'warn');
     const data = {
       expenseDate: f.date.value, category: f.cat.value, description: f.desc.value.trim(), vendor: f.vendor.value.trim(),
       billNo: f.billNo.value.trim(), amount: num(f.amount.value), gst: num(f.gst.value), paidFrom: paidFrom.value,
-      paymentMode: f.mode.value, advanceRef: paidFrom.value === PAID_FROM[0] ? advSel.value : ''
+      paymentMode: f.mode.value, advanceRef: paidFrom.value === CFG.paidFrom[0] ? advSel.value : ''
     };
-    if (!data.expenseDate) return msg('Select the expense date.', 'New Expense', 'warn');
+    if (!/^\d{4}-\d\d-\d\d$/.test(data.expenseDate)) return msg('Select the expense date.', 'New Expense', 'warn');
     if (data.expenseDate > today()) return msg('Expense date cannot be in the future.', 'New Expense', 'warn');
     if (!data.category) return msg('Select a category.', 'New Expense', 'warn');
     if (!(data.amount > 0)) return msg('Type the amount (more than 0).', 'New Expense', 'warn');
-    if (data.gst < 0) return msg('GST cannot be less than 0.', 'New Expense', 'warn');
+    if (data.amount >= 1e7) return msg('Amount is too big. Check it.', 'New Expense', 'warn');
+    if (data.gst < 0 || data.gst > data.amount) return msg('GST must be 0 or more, and not more than the amount.', 'New Expense', 'warn');
     if (!data.description) return msg('Type a short description.', 'New Expense', 'warn');
-    const tot = data.amount + data.gst;
+    const tot = Math.round((data.amount + data.gst) * 100) / 100;
     if (!S.bills.length && !(await ask('No bill is attached.\nSubmit without bill?', 'No bill', 'warn'))) return;
     if (S.my) {
       const dup = S.my.expenses.find(x => x.Status !== 'Withdrawn' && ((d10(x.ExpenseDate) === data.expenseDate && num(x.Total) === tot) ||
         (data.billNo && String(x.BillNo).trim().toLowerCase() === data.billNo.toLowerCase() && String(x.Vendor).trim().toLowerCase() === data.vendor.toLowerCase())));
       if (dup && !(await ask('This looks like ' + dup.ID + ' (' + fmtDate(dup.ExpenseDate) + ', ' + R(dup.Total) + ').\nSubmit again?', 'Possible duplicate', 'warn'))) return;
     }
-    if (data.paidFrom === PAID_FROM[0] && bal && tot > bal.bal && !(await ask('Advance balance is ' + R(bal.bal) + '.\nThis expense is ' + R(tot) + '.\nSubmit?', 'Advance balance', 'warn'))) return;
-    btnSub.disabled = true;
+    if (data.paidFrom === CFG.paidFrom[0] && bal && tot > bal.bal && !(await ask('Advance balance is ' + R(bal.bal) + '.\nThis expense is ' + R(tot) + '.\nSubmit?', 'Advance balance', 'warn'))) return;
+    sending = true; btnSub.disabled = true; btnSub.textContent = 'Sending...';
     try {
       const r = await api('submitExpense', {data: Object.assign(data, {bills: S.bills.map(b => ({name:b.name, mime:b.mime, b64:b.b64}))})});
       store.set('expLast', {paidFrom: data.paidFrom, mode: data.paymentMode, cat: data.category});
       S.bills = [];
       await msg('Expense saved.\nRef: ' + r.id + '\nTotal: ' + R(tot), 'New Expense', 'info');
       await refresh(true);
-    } catch(e){ err(e); } finally { btnSub.disabled = false; }
+    } catch(e){ err(e); }
+    finally { sending = false; btnSub.disabled = false; btnSub.textContent = 'Submit'; }
   };
-  const btnSub = el('button',{class:'btn def', text:'Submit', onclick:submit});
+  const btnSub = el('button',{class:'btn def', text:'Submit', tip:'Send this expense to the accountant.', onclick:submit});
+  f.date = el('input',{type:'date', value:today(), max:today(), style:'width:170px', tip:'Date you spent the money.'});
+  f.cat = el('select',{tip:'Type of expense.'}, el('option',{value:'', text:'-- Select --'}), CFG.categories.map(c => el('option',{value:c, text:c})));
+  f.desc = el('textarea',{maxlength:'400', placeholder:'What was this for? Vehicle no, LR no, etc.', tip:'Short description. Add vehicle no, LR no, invoice details.'});
+  f.vendor = el('input',{maxlength:'100', tip:'Shop or person you paid.'});
+  f.billNo = el('input',{maxlength:'60', style:'width:200px', tip:'Number on the bill or invoice.'});
+  f.amount = el('input',{type:'number', inputmode:'decimal', min:'0', step:'0.01', style:'width:140px', tip:'Amount without GST.', oninput:calc});
+  f.gst = el('input',{type:'number', inputmode:'decimal', min:'0', step:'0.01', value:'0', style:'width:140px', tip:'GST amount on the bill. 0 if none.', oninput:calc});
+  f.mode = el('select',{tip:'How you paid.'}, CFG.payModes.map(p => el('option',{value:p, text:p})));
+  if (CFG.payModes.includes(last.mode)) f.mode.value = last.mode;
+  if (CFG.categories.includes(last.cat)) f.cat.value = last.cat;
+  showAdv(); calc();
 
   return el('div',{},
-    bal ? el('div',{class:'row', style:'margin-bottom:4px'}, el('span',{class:'muted', text:'Advance balance:'}), el('b',{text:R(bal.bal), style: bal.bal < 0 ? 'color:#b00000' : ''})) : null,
+    bal ? el('div',{class:'row', style:'margin-bottom:4px', tip:'Advance received minus spent from advance.'}, el('span',{class:'muted', text:'Advance balance:'}), el('b',{text:R(bal.bal), style: bal.bal < 0 ? 'color:#b00000' : ''})) : null,
     el('fieldset',{}, el('legend',{text:'Expense details'}),
       el('div',{class:'grid'},
-        el('label',{text:'Expense date: *'}), fld('date', el('input',{type:'date', value:today(), max:today(), style:'width:170px'})),
-        el('label',{text:'Category: *'}), fld('cat', el('select',{}, el('option',{value:'', text:'-- Select --'}), CATEGORIES.map(c => el('option',{value:c, text:c})))),
-        el('label',{text:'Description: *'}), fld('desc', el('textarea',{maxlength:'400', placeholder:'What was this for? Vehicle no, LR no, etc.'})),
-        el('label',{text:'Vendor / Paid to:'}), fld('vendor', el('input',{maxlength:'100'})),
-        el('label',{text:'Bill / Invoice no:'}), fld('billNo', el('input',{maxlength:'60', style:'width:200px'})),
-        el('label',{text:'Amount (₹): *'}), fld('amount', el('input',{type:'number', inputmode:'decimal', min:'0', step:'0.01', style:'width:130px', oninput:()=>calc()})),
-        el('label',{text:'GST (₹):'}), fld('gst', el('input',{type:'number', inputmode:'decimal', min:'0', step:'0.01', value:'0', style:'width:130px', oninput:()=>calc()})),
-        el('label',{text:'Total:'}), total
-      )),
+        el('label',{text:'Expense date: *'}), f.date,
+        el('label',{text:'Category: *'}), f.cat,
+        el('label',{text:'Description: *'}), f.desc,
+        el('label',{text:'Vendor / Paid to:'}), f.vendor,
+        el('label',{text:'Bill / Invoice no:'}), f.billNo,
+        el('label',{text:'Amount (₹): *'}), f.amount,
+        el('label',{text:'GST (₹):'}), f.gst,
+        el('label',{text:'Total:'}), total, bigNote)),
     el('fieldset',{}, el('legend',{text:'Payment'}),
-      el('div',{class:'grid'},
-        el('label',{text:'Paid from:'}), paidFrom,
-        advLbl, advRow,
-        el('label',{text:'Payment mode:'}), fld('mode', el('select',{}, PAY_MODES.map(p => el('option',{value:p, text:p}))))
-      )),
+      el('div',{class:'grid'}, el('label',{text:'Paid from:'}), paidFrom, advLbl, advSel, el('label',{text:'Payment mode:'}), f.mode)),
     el('fieldset',{}, el('legend',{text:'Bills (photo or PDF, max ' + MAX_FILES + ')'}),
       el('div',{class:'row'},
-        el('button',{class:'btn', text:'📷 Take photo', onclick:()=>camIn.click()}),
-        el('button',{class:'btn', text:'📎 Attach file...', onclick:()=>fileIn.click()}),
+        el('button',{class:'btn', text:'📷 Take photo', tip:'Open the camera and take a photo of the bill.', onclick:()=>camIn.click()}),
+        el('button',{class:'btn', text:'📎 Attach file...', tip:'Select bill photos or PDF files from this device.', onclick:()=>fileIn.click()}),
         fileIn, camIn),
       fileList,
       el('div',{class:'hint', style:'margin-top:4px', text:'Photos are made smaller before upload. PDF max 8 MB.'})),
     el('div',{class:'row', style:'justify-content:flex-end;margin-top:10px'},
-      btnSub, el('button',{class:'btn', text:'Clear', onclick:async()=>{ if (await ask('Clear the form?','Clear')) { S.bills = []; render(); } }}))
-  , (()=>{ // apply remembered values after build
-      setTimeout(()=>{ if (last.mode) f.mode.value = last.mode; if (last.cat) f.cat.value = last.cat; showAdv(); calc(); }, 0); return null; })());
+      btnSub, el('button',{class:'btn', text:'Clear', tip:'Clear this form.', onclick:async()=>{ if (await ask('Clear the form?','Clear')) { S.bills = []; render(); } }})));
 }
 
 async function prepFile(file){
-  if (file.type === 'application/pdf' || /\.pdf$/i.test(file.name)) {
+  const isPdf = file.type === 'application/pdf' || /\.pdf$/i.test(file.name || '');
+  if (isPdf) {
     if (file.size > MAX_PDF) throw new Error('PDF is more than 8 MB.');
-    const b64 = await readB64(file);
-    return {name:file.name, mime:'application/pdf', b64, size:file.size};
+    if (!file.size) throw new Error('File is empty.');
+    return {name:file.name || 'bill.pdf', mime:'application/pdf', b64: await readB64(file), size:file.size};
   }
-  if (!file.type.startsWith('image/')) throw new Error('Only photo or PDF files are allowed.');
+  if (!/^image\//.test(file.type || '') && !/\.(jpe?g|png|webp|gif|bmp|heic|heif)$/i.test(file.name || '')) throw new Error('Only photo or PDF files are allowed.');
   const url = URL.createObjectURL(file);
   try {
-    const img = await new Promise((res, rej) => { const i = new Image(); i.onload = () => res(i); i.onerror = () => rej(new Error('Cannot read this photo. Use JPG or PNG.')); i.src = url; });
-    const max = 1600; let w = img.naturalWidth, h = img.naturalHeight; const k = Math.min(1, max / Math.max(w, h));
-    w = Math.round(w*k); h = Math.round(h*k);
+    const img = await new Promise((res, rej) => { const i = new Image(); const to = setTimeout(() => rej(new Error('Photo takes too long to open.')), 30000);
+      i.onload = () => { clearTimeout(to); res(i); }; i.onerror = () => { clearTimeout(to); rej(new Error('Cannot read this photo. Use JPG or PNG (iPhone: Settings > Camera > Formats > Most Compatible).')); }; i.src = url; });
+    const max = 1600; let w = img.naturalWidth, h = img.naturalHeight;
+    if (!w || !h) throw new Error('Photo is empty.');
+    const k = Math.min(1, max / Math.max(w, h)); w = Math.max(1, Math.round(w*k)); h = Math.max(1, Math.round(h*k));
     const c = document.createElement('canvas'); c.width = w; c.height = h;
     const ctx = c.getContext('2d'); ctx.fillStyle = '#fff'; ctx.fillRect(0,0,w,h); ctx.drawImage(img, 0, 0, w, h);
-    const dataUrl = c.toDataURL('image/jpeg', 0.78);
-    const b64 = dataUrl.split(',')[1];
-    return {name: file.name.replace(/\.[^.]+$/, '') + '.jpg', mime:'image/jpeg', b64, size: Math.round(b64.length * 0.75)};
+    const b64 = c.toDataURL('image/jpeg', 0.78).split(',')[1];
+    if (!b64) throw new Error('Cannot convert this photo.');
+    return {name: String(file.name || 'photo').replace(/\.[^.]+$/, '') + '.jpg', mime:'image/jpeg', b64, size: Math.round(b64.length * 0.75)};
   } finally { URL.revokeObjectURL(url); }
 }
-function readB64(file){ return new Promise((res, rej) => { const r = new FileReader(); r.onload = () => res(String(r.result).split(',')[1]); r.onerror = () => rej(new Error('Cannot read file.')); r.readAsDataURL(file); }); }
+function readB64(file){ return new Promise((res, rej) => { const r = new FileReader(); r.onload = () => res(String(r.result).split(',')[1] || ''); r.onerror = () => rej(new Error('Cannot read file.')); r.readAsDataURL(file); }); }
 
 /* ======================= BRANCH: ADVANCE ======================= */
 function viewNewAdv(){
-  const purpose = el('textarea',{maxlength:'400', placeholder:'Why do you need this money?'});
-  const amount = el('input',{type:'number', inputmode:'decimal', min:'0', step:'1', style:'width:150px'});
-  const needBy = el('input',{type:'date', min:today(), style:'width:170px'});
-  const open = S.my ? S.my.advances.filter(a => a.Status === 'Pending') : [];
-  const btn = el('button',{class:'btn def', text:'Submit request', onclick: async () => {
+  const purpose = el('textarea',{maxlength:'400', placeholder:'Why do you need this money?', tip:'Purpose of the advance.'});
+  const amount = el('input',{type:'number', inputmode:'decimal', min:'0', step:'1', style:'width:150px', tip:'Amount you need.'});
+  const needBy = el('input',{type:'date', min:today(), style:'width:170px', tip:'Date you need the money (optional).'});
+  const open = S.my ? S.my.advances.filter(a => a.Status === 'Pending' || a.Status === 'Owner Review') : [];
+  let sending = false;
+  const btn = el('button',{class:'btn def', text:'Submit request', tip:'Send this advance request.', onclick: async () => {
+    if (sending) return;
     if (!(num(amount.value) > 0)) return msg('Type the amount.', 'Advance', 'warn');
+    if (num(amount.value) >= 1e7) return msg('Amount is too big. Check it.', 'Advance', 'warn');
     if (!purpose.value.trim()) return msg('Type the purpose.', 'Advance', 'warn');
     if (!(await ask('Request advance of ' + R(amount.value) + '?', 'Advance'))) return;
-    btn.disabled = true;
+    sending = true; btn.disabled = true;
     try {
       const r = await api('submitAdvance', {data:{amount:num(amount.value), purpose:purpose.value.trim(), neededBy:needBy.value}});
       await msg('Advance request sent.\nRef: ' + r.id, 'Advance', 'info');
       S.tab = 'mine'; S.myView = 'adv'; await refresh(true);
-    } catch(e){ err(e); } finally { btn.disabled = false; }
+    } catch(e){ err(e); } finally { sending = false; btn.disabled = false; }
   }});
   const bal = S.my ? advBalance(S.my.expenses, S.my.advances) : null;
   return el('div',{},
     el('fieldset',{}, el('legend',{text:'Advance request (money before you spend)'}),
-      el('div',{class:'grid'},
-        el('label',{text:'Amount (₹): *'}), amount,
-        el('label',{text:'Purpose: *'}), purpose,
-        el('label',{text:'Needed by:'}), needBy)),
+      el('div',{class:'grid'}, el('label',{text:'Amount (₹): *'}), amount, el('label',{text:'Purpose: *'}), purpose, el('label',{text:'Needed by:'}), needBy)),
     bal ? el('fieldset',{}, el('legend',{text:'Your advance account'}),
       el('div',{class:'kv'},
         el('div',{text:'Advance received'}), el('div',{text:R(bal.given)}),
         el('div',{text:'Spent from advance'}), el('div',{text:R(bal.spent)}),
         el('div',{text:'Balance'}), el('div',{}, el('b',{text:R(bal.bal)})),
-        el('div',{text:'Requests pending'}), el('div',{text: open.length ? open.length + ' (' + R(open.reduce((s,a)=>s+num(a.Amount),0)) + ')' : 'None'}))) : null,
+        el('div',{text:'Requests open'}), el('div',{text: open.length ? open.length + ' (' + R(sumBy(open,'Amount')) + ')' : 'None'}))) : null,
     el('div',{class:'row', style:'justify-content:flex-end;margin-top:10px'}, btn));
 }
 
 /* ======================= BRANCH: MY ENTRIES ======================= */
+const kpi = (t, v, s, go, tip) => el('fieldset',{class:'kpi' + (go ? ' click' : ''), tip: tip || (go ? 'Click to open this list.' : null), onclick: go || null},
+  el('legend',{text:t}), el('div',{class:'v', text:v}), s ? el('div',{class:'s', text:s}) : null);
 function viewMine(){
-  if (!S.my) return el('div',{class:'hint', text:'No data. Click Refresh.'});
+  if (!S.my) return el('div',{class:'hint', text:'Loading... If nothing shows, click Refresh.'});
   const {expenses, advances} = S.my;
   const bal = advBalance(expenses, advances);
-  const reimb = expenses.filter(x => x.PaidFrom === PAID_FROM[1] && x.Status === 'Approved').reduce((s,x)=>s+num(x.Total),0);
+  const reimb = expenses.filter(x => x.PaidFrom === CFG.paidFrom[1] && x.Status === 'Approved');
   const months = [...new Set(expenses.map(x=>ym(x.ExpenseDate)).concat(advances.map(x=>ym(x.RequestedAt))))].filter(Boolean).sort().reverse();
-  const mSel = el('select',{onchange:e=>{S.myMonth=e.target.value; render();}}, el('option',{value:'', text:'All months'}), months.map(m=>el('option',{value:m, text:monthName(m)})));
+  const mSel = el('select',{tip:'Show only one month.', onchange:e=>{S.myMonth=e.target.value; render();}}, el('option',{value:'', text:'All months'}), months.map(m=>el('option',{value:m, text:monthName(m)})));
   mSel.value = S.myMonth;
-  const tg = (k, l) => el('label',{}, el('input',{type:'radio', name:'myv', class:'chk', checked:S.myView===k, onchange:()=>{S.myView=k; render();}}), ' ' + l);
-  const kpi = (t, v, s) => el('fieldset',{class:'kpi'}, el('legend',{text:t}), el('div',{class:'v', text:v}), s ? el('div',{class:'s', text:s}) : null);
+  const tg = (k, l, tip) => el('label',{tip}, el('input',{type:'radio', name:'myv', class:'chk', checked:S.myView===k, onchange:()=>{S.myView=k; render();}}), ' ' + l);
   const exM = expenses.filter(x => !S.myMonth || ym(x.ExpenseDate) === S.myMonth);
   const adM = advances.filter(x => !S.myMonth || ym(x.RequestedAt) === S.myMonth);
-  const open = exM.filter(x => x.Status === 'Pending' || x.Status === 'Query');
-  const q = exM.filter(x => x.Status === 'Query').length;
+  const open = exM.filter(x => openSt(x));
+  const q = exM.filter(x => x.Status === 'Query');
   let table;
   if (S.myView === 'exp') {
-    const cols = [
+    table = listview('mineE', [
       {key:'ID', label:'Ref'}, {key:'ExpenseDate', label:'Date', fmt:fmtDate},
-      {key:'Category', label:'Category'}, {key:'Description', label:'Description'},
-      {key:'Total', label:'Total', num:true, fmt:R}, {key:'Status', label:'Status', render:r=>statusSpan(r.Status)},
-      {key:'Remark', label:'Accountant remark'}, {key:'bills', label:'Bills', render:r=>String(billIds(r).length||'-'), sortVal:r=>billIds(r).length}];
-    table = listview('mineE', cols, exM, {sortKey:'ID', sortDir:-1, rerender:render, onRow:r=>detailExp(r,false),
-      foot:{ID:exM.length + ' entries', Total:R(exM.filter(live).reduce((s,x)=>s+num(x.Total),0))}});
+      {key:'Category', label:'Category', mh:true}, {key:'Description', label:'Description', mh:true},
+      {key:'Total', label:'Total', num:true, fmt:R0}, {key:'Status', label:'Status', render:r=>statusSpan(r.Status)},
+      {key:'Remark', label:'Remark', mh:true}, {key:'bills', label:'Bills', mh:true, render:r=>String(billIds(r).length||'-'), sortVal:r=>billIds(r).length}],
+      exM, {sortKey:'ID', sortDir:-1, rerender:render, rowTip:'Click to see details.', onRow:r=>detailExp(r),
+        foot:{ID:exM.length + ' rows', Total:R0(sumBy(exM.filter(live)))}});
   } else {
-    const cols = [
-      {key:'ID', label:'Ref'}, {key:'RequestedAt', label:'Requested', fmt:fmtDate}, {key:'Purpose', label:'Purpose'},
-      {key:'Amount', label:'Asked', num:true, fmt:R}, {key:'ApprovedAmount', label:'Approved', num:true, fmt:v=>v===''?'':R(v)},
-      {key:'Status', label:'Status', render:r=>statusSpan(r.Status)}, {key:'Remark', label:'Remark'}];
-    table = listview('mineA', cols, adM, {sortKey:'ID', sortDir:-1, rerender:render, onRow:r=>detailAdv(r,false)});
+    table = listview('mineA', [
+      {key:'ID', label:'Ref'}, {key:'RequestedAt', label:'Date', fmt:fmtDate}, {key:'Purpose', label:'Purpose', mh:true},
+      {key:'Amount', label:'Asked', num:true, fmt:R0}, {key:'ApprovedAmount', label:'Approved', num:true, fmt:v=>v===''?'':R0(v)},
+      {key:'Status', label:'Status', render:r=>statusSpan(r.Status)}, {key:'Remark', label:'Remark', mh:true}],
+      adM, {sortKey:'ID', sortDir:-1, rerender:render, rowTip:'Click to see details.', onRow:r=>detailAdv(r)});
   }
   return el('div',{},
+    q.length ? el('div',{class:'warnbox'}, iconEl('warn'), el('div',{}, el('b',{text: q.length + ' entr' + (q.length>1?'ies need':'y needs') + ' your reply (Query).'}), el('div',{text:'Click the entry and read the remark. Withdraw it and send a correct new entry.'}))) : null,
     el('div',{class:'kpis'},
-      kpi('Advance balance', R(bal.bal), 'Received ' + R0(bal.given) + ' / spent ' + R0(bal.spent)),
-      kpi('Open entries', String(open.length), q ? q + ' need your reply (Query)' : R0(open.reduce((s,x)=>s+num(x.Total),0))),
-      kpi('To be reimbursed', R(reimb), 'Own money, approved')),
-    el('div',{class:'row', style:'margin:10px 0 6px'}, tg('exp','Expenses'), tg('adv','Advances'), el('span',{class:'sep'}), el('label',{}, 'Month: ', mSel)),
-    table);
+      kpi('Advance balance', R0(bal.bal), 'Got ' + R0(bal.given) + ' / spent ' + R0(bal.spent), null, 'Advance received minus spent from advance.'),
+      kpi('Open entries', String(open.length), R0(sumBy(open)), null, 'Pending, Query or Owner Review.'),
+      kpi('To be reimbursed', R0(sumBy(reimb)), reimb.length + ' approved, own money', null, 'Own-money expenses approved but not paid yet.')),
+    el('div',{class:'row', style:'margin:10px 0 6px'}, tg('exp','Expenses','Show your expenses.'), tg('adv','Advances','Show your advance requests.'), el('label',{}, 'Month: ', mSel)),
+    table,
+    el('div',{class:'hint', style:'margin-top:4px', text:'Click a row for details. On a phone, move the list left and right.'}));
 }
 
 /* ======================= DETAIL DIALOGS ======================= */
@@ -691,13 +856,43 @@ function billsBlock(r){
     const sid = safeId(id); if (!sid) return null;
     const img = el('img',{alt:'Bill '+(i+1), loading:'lazy', referrerpolicy:'no-referrer', src:'https://drive.google.com/thumbnail?id='+encodeURIComponent(sid)+'&sz=w300'});
     img.onerror = () => img.replaceWith(el('div',{class:'sunken', style:'width:120px;height:80px;display:flex;align-items:center;justify-content:center', text:'(open file)'}));
-    return el('a',{href:'https://drive.google.com/file/d/'+encodeURIComponent(sid)+'/view', target:'_blank', rel:'noopener'}, img, 'Bill ' + (i+1) + ' ↗');
+    return el('a',{href:'https://drive.google.com/file/d/'+encodeURIComponent(sid)+'/view', target:'_blank', rel:'noopener', tip:'Open the full bill in Google Drive.'}, img, 'Bill ' + (i+1) + ' ↗');
   }));
 }
 function kvList(pairs){ return el('div',{class:'kv'}, pairs.flatMap(([k,v]) => [el('div',{text:k}), (v && v.nodeType) ? el('div',{}, v) : el('div',{text: v == null || v === '' ? '-' : String(v)})])); }
 
-async function detailExp(r, acct, isDup){
-  const remark = el('textarea',{maxlength:'400', placeholder:'Remark for branch (needed for Query / Reject)'});
+// Which status buttons to show (server checks again)
+function staffActions(cur, amount){
+  if (cur === 'Withdrawn') return [];
+  const big = amount > CFG.limit, a = [];
+  if (isOwner()) {
+    if (cur !== 'Approved' && cur !== 'Paid') a.push('Approved');
+    if (cur === 'Approved') a.push('Paid');
+    if (cur === 'Paid') a.push('UndoPaid');
+    if (cur !== 'Paid') { if (cur !== 'Query') a.push('Query'); if (cur !== 'Rejected') a.push('Rejected'); }
+    if (cur !== 'Pending' && cur !== 'Paid') a.push('Pending');
+    return a;
+  }
+  if (cur === 'Paid') return [];
+  if (cur === 'Approved') return big ? ['Paid'] : ['Paid','Query','Rejected','Pending'];
+  if (cur !== 'Owner Review') a.push('Approved');
+  if (cur !== 'Query') a.push('Query');
+  if (cur !== 'Rejected') a.push('Rejected');
+  if (cur !== 'Pending') a.push('Pending');
+  return a;
+}
+const ACT = {
+  Approved: big => ({label: (!isOwner() && big) ? '➜ Send to Owner' : '✔ Approve', tip: (!isOwner() && big) ? 'Approve and send to the Owner (more than the limit).' : 'Approve this entry.'}),
+  Paid: () => ({label:'₹ Mark paid', tip:'Money is paid to the branch / vendor.'}),
+  UndoPaid: () => ({label:'↺ Undo paid', tip:'Owner only: set back to Approved (paid by mistake).'}),
+  Query: () => ({label:'? Query', tip:'Ask the branch for more data. Type a remark first.'}),
+  Rejected: () => ({label:'✖ Reject', tip:'Do not accept this entry. Type a remark first.'}),
+  Pending: () => ({label:'↺ Set pending', tip:'Set back to Pending.'})
+};
+
+async function detailExp(r, isDup){
+  const staff = isStaff();
+  const remark = el('textarea',{maxlength:'400', placeholder:'Remark for branch (needed for Query / Reject)', tip:'The branch sees this remark.'});
   remark.value = r.Remark || '';
   const body = el('div',{},
     kvList([['Ref', r.ID], ['Status', statusSpan(r.Status)], ['Branch', r.Branch], ['Submitted by', r.SubmittedBy],
@@ -705,236 +900,330 @@ async function detailExp(r, acct, isDup){
       ['Description', r.Description], ['Vendor / Paid to', r.Vendor], ['Bill no', r.BillNo],
       ['Amount', R(r.Amount)], ['GST', R(r.GST)], ['Total', el('b',{text:R(r.Total)})],
       ['Paid from', r.PaidFrom], ['Payment mode', r.PaymentMode], ['Advance ref', r.AdvanceRef],
-      ...(acct ? [['Flags', flags(r, isDup)]] : []),
-      ['Remark', acct ? null : r.Remark], ['Action at', r.ActionAt]].filter(p => !(acct && p[0]==='Remark'))),
+      ...(staff ? [['Flags', flags(r, isDup)]] : [['Remark', r.Remark]]), ['Last action', r.ActionAt]]),
     el('fieldset',{}, el('legend',{text:'Bills'}), billsBlock(r)),
-    acct ? el('fieldset',{}, el('legend',{text:'Accountant remark'}), remark) : null);
-  const set = status => async () => {
-    if ((status === 'Rejected' || status === 'Query') && !remark.value.trim()) { await msg('Type a remark for the branch.', status, 'warn'); return false; }
-    try { await api('setStatus', {kind:'expense', id:r.ID, status, remark:remark.value.trim()}); await refresh(true); return true; }
-    catch(e){ err(e); return false; }
-  };
+    staff && r.Status !== 'Withdrawn' ? el('fieldset',{}, el('legend',{text:'Remark'}), remark) : null,
+    r.Status === 'Owner Review' && !isOwner() ? el('div',{class:'hint', style:'margin-top:6px;color:#c05000', text:'Waiting for Owner approval (more than ' + R0(CFG.limit) + ').'}) : null);
   const btns = [];
-  if (acct) {
-    if (r.Status !== 'Approved' && r.Status !== 'Paid') btns.push({label:'✔ Approve', def:true, action:set('Approved')});
-    if (r.Status === 'Approved') btns.push({label:'₹ Mark paid', def:true, action:set('Paid')});
-    if (r.Status !== 'Paid') btns.push({label:'? Query', action:set('Query')}, {label:'✖ Reject', action:set('Rejected')});
-    if (r.Status !== 'Pending') btns.push({label:'↺ Set pending', action:set('Pending')});
+  if (staff) {
+    staffActions(r.Status, num(r.Total)).forEach(k => {
+      const a = ACT[k](num(r.Total) > CFG.limit);
+      btns.push({label:a.label, tip:a.tip, def: k === 'Approved' || (k === 'Paid' && r.Status === 'Approved'), action: async () => {
+        const to = k === 'UndoPaid' ? 'Approved' : k;
+        if ((to === 'Rejected' || to === 'Query') && !remark.value.trim()) { await msg('Type a remark for the branch.', to, 'warn'); remark.focus(); return false; }
+        if (k === 'UndoPaid' && !(await ask('Set ' + r.ID + ' back to Approved (not paid)?', 'Undo paid', 'warn'))) return false;
+        const res = await api('setStatus', {kind:'expense', id:r.ID, status:to, remark:remark.value.trim(), expect:r.Status});
+        if (res.status === 'Owner Review') await msg(r.ID + ' is more than ' + R0(CFG.limit) + '.\nIt is sent to the Owner for approval.', 'Owner approval', 'info');
+        await refresh(true); return true; }});
+    });
   } else if (r.Status === 'Pending' || r.Status === 'Query') {
-    btns.push({label:'Withdraw', action: async () => {
-      if (!(await ask('Withdraw ' + r.ID + '?\nYou can submit a new entry after this.', 'Withdraw', 'warn'))) return false;
-      try { await api('withdraw', {kind:'expense', id:r.ID}); await refresh(true); return true; } catch(e){ err(e); return false; } }});
+    btns.push({label:'Withdraw', tip:'Cancel this entry. You can send a new one.', action: async () => {
+      if (!(await ask('Withdraw ' + r.ID + '?\nYou can send a new entry after this.', 'Withdraw', 'warn'))) return false;
+      await api('withdraw', {kind:'expense', id:r.ID}); await refresh(true); return true; }});
   }
-  btns.push({label:'Close', value:null});
+  btns.push({label:'Close', value:null, tip:'Close this window.'});
   await dialog({title:'Expense ' + r.ID, body, buttons:btns, wide:true});
 }
 
-async function detailAdv(r, acct){
-  const remark = el('textarea',{maxlength:'400', placeholder:'Remark for branch'}); remark.value = r.Remark || '';
-  const appAmt = el('input',{type:'number', min:'0', step:'1', style:'width:150px', value: r.ApprovedAmount === '' ? String(r.Amount) : String(r.ApprovedAmount)});
+async function detailAdv(r){
+  const staff = isStaff();
+  const remark = el('textarea',{maxlength:'400', placeholder:'Remark for branch', tip:'The branch sees this remark.'}); remark.value = r.Remark || '';
+  const appAmt = el('input',{type:'number', min:'0', step:'1', style:'width:150px', value: String(r.ApprovedAmount !== '' ? r.ApprovedAmount : r.Amount), tip:'Amount you approve. It can be less than asked.'});
+  const canEditAmt = staff && r.Status !== 'Paid' && r.Status !== 'Withdrawn' && !(r.Status === 'Approved' && !isOwner());
   const body = el('div',{},
     kvList([['Ref', r.ID], ['Status', statusSpan(r.Status)], ['Branch', r.Branch], ['Requested by', r.RequestedBy],
       ['Requested at', r.RequestedAt], ['Purpose', r.Purpose], ['Amount asked', el('b',{text:R(r.Amount)})],
       ['Needed by', fmtDate(r.NeededBy)], ['Approved amount', r.ApprovedAmount === '' ? '' : R(r.ApprovedAmount)],
-      ...(acct ? [] : [['Remark', r.Remark]]), ['Action at', r.ActionAt]]),
-    acct ? el('fieldset',{}, el('legend',{text:'Decision'}), el('div',{class:'grid'},
-      el('label',{text:'Approved amount (₹):'}), appAmt, el('label',{text:'Remark:'}), remark)) : null);
-  const set = status => async () => {
-    if (status === 'Rejected' && !remark.value.trim()) { await msg('Type a remark for the branch.', 'Reject', 'warn'); return false; }
-    if ((status === 'Approved' || status === 'Paid') && !(num(appAmt.value) > 0)) { await msg('Type the approved amount.', status, 'warn'); return false; }
-    try { await api('setStatus', {kind:'advance', id:r.ID, status, remark:remark.value.trim(), approvedAmount:num(appAmt.value)}); await refresh(true); return true; }
-    catch(e){ err(e); return false; }
-  };
+      ...(staff ? [] : [['Remark', r.Remark]]), ['Last action', r.ActionAt]]),
+    staff && r.Status !== 'Withdrawn' ? el('fieldset',{}, el('legend',{text:'Decision'}), el('div',{class:'grid'},
+      canEditAmt ? el('label',{text:'Approve amount (₹):'}) : null, canEditAmt ? appAmt : null, el('label',{text:'Remark:'}), remark)) : null);
   const btns = [];
-  if (acct) {
-    if (r.Status !== 'Approved' && r.Status !== 'Paid') btns.push({label:'✔ Approve', def:true, action:set('Approved')});
-    if (r.Status !== 'Paid') btns.push({label:'₹ Mark paid', def: r.Status === 'Approved', action:set('Paid')});
-    if (r.Status !== 'Paid') btns.push({label:'✖ Reject', action:set('Rejected')});
-    if (r.Status !== 'Pending') btns.push({label:'↺ Set pending', action:set('Pending')});
+  if (staff) {
+    staffActions(r.Status, num(r.ApprovedAmount !== '' ? r.ApprovedAmount : r.Amount)).filter(k => k !== 'Query').forEach(k => {
+      const a = ACT[k](num(appAmt.value) > CFG.limit);
+      btns.push({label:a.label, tip:a.tip, def: k === 'Approved', action: async () => {
+        const to = k === 'UndoPaid' ? 'Approved' : k;
+        if (to === 'Rejected' && !remark.value.trim()) { await msg('Type a remark for the branch.', 'Reject', 'warn'); return false; }
+        if (to === 'Approved' && k !== 'UndoPaid' && !(num(appAmt.value) > 0)) { await msg('Type the amount to approve.', 'Approve', 'warn'); return false; }
+        const res = await api('setStatus', {kind:'advance', id:r.ID, status:to, remark:remark.value.trim(), approvedAmount: k === 'UndoPaid' ? '' : num(appAmt.value), expect:r.Status});
+        if (res.status === 'Owner Review') await msg(r.ID + ' is more than ' + R0(CFG.limit) + '.\nIt is sent to the Owner for approval.', 'Owner approval', 'info');
+        await refresh(true); return true; }});
+    });
   } else if (r.Status === 'Pending') {
-    btns.push({label:'Withdraw', action: async () => {
+    btns.push({label:'Withdraw', tip:'Cancel this request.', action: async () => {
       if (!(await ask('Withdraw ' + r.ID + '?', 'Withdraw', 'warn'))) return false;
-      try { await api('withdraw', {kind:'advance', id:r.ID}); await refresh(true); return true; } catch(e){ err(e); return false; } }});
+      await api('withdraw', {kind:'advance', id:r.ID}); await refresh(true); return true; }});
   }
-  btns.push({label:'Close', value:null});
+  btns.push({label:'Close', value:null, tip:'Close this window.'});
   await dialog({title:'Advance ' + r.ID, body, buttons:btns});
 }
 
-/* ======================= ACCOUNTANT: DASHBOARD ======================= */
+/* ======================= STAFF: DASHBOARD ======================= */
 function viewDash(){
-  if (!S.all) return el('div',{class:'hint', text:'No data. Click Refresh.'});
+  if (!S.all) return el('div',{class:'hint', text:'Loading... If nothing shows, click Refresh.'});
   const A = S.all;
-  const ex = filtExp(A.expenses, {ignoreStatus:true});
-  const ad = filtAdv(A.advances, {ignoreStatus:true});
+  const ex = filtExp(A.expenses, {ignoreStatus:true}), ad = filtAdv(A.advances, {ignoreStatus:true});
   const exLive = ex.filter(live);
-  const sum = (l, k='Total') => l.reduce((s,x)=>s+num(x[k]),0);
-  const pend = ex.filter(x => x.Status === 'Pending'), qry = ex.filter(x => x.Status === 'Query');
+  const pend = ex.filter(x => x.Status === 'Pending'), qry = ex.filter(x => x.Status === 'Query'), own = ex.filter(x => x.Status === 'Owner Review');
+  const ownAdv = ad.filter(x => x.Status === 'Owner Review');
   const appr = ex.filter(x => x.Status === 'Approved' || x.Status === 'Paid');
-  const reimb = A.expenses.filter(x => (!S.f.branch || x.BranchID === S.f.branch) && x.PaidFrom === PAID_FROM[1] && x.Status === 'Approved');
+  const reimb = A.expenses.filter(x => (!S.f.branch || x.BranchID === S.f.branch) && x.PaidFrom === CFG.paidFrom[1] && x.Status === 'Approved');
   const bal = advBalance(A.expenses, A.advances, S.f.branch);
   const advPend = ad.filter(x => x.Status === 'Pending');
   const noBill = exLive.filter(x => !billIds(x).length).length;
   const isDup = dupMap(A.expenses);
-  const kpi = (t, v, s, go) => el('fieldset',{class:'kpi', style: go ? 'cursor:pointer' : null, title: go ? 'Open list' : null, onclick: go || null},
-    el('legend',{text:t}), el('div',{class:'v', text:v}), s ? el('div',{class:'s', text:s}) : null);
-  const goExp = st => () => { S.tab = 'exp'; S.f.status = st; render(); };
-  const period = (S.f.month ? monthName(S.f.month) : 'All months') + ' / ' + (S.f.branch ? (A.branches.find(b=>b.id===S.f.branch)||{}).name : 'All branches');
+  const go = (tab, st) => () => { S.tab = tab; S.f.status = st; S.f.q = ''; render(); };
+  const period = monthName(S.f.month) + ' / ' + (S.f.branch ? branchName(S.f.branch) : 'All branches');
 
-  // branch table
   const brRows = A.branches.filter(b => !S.f.branch || b.id === S.f.branch).map(b => {
-    const e = ex.filter(x => x.BranchID === b.id);
-    const bb = advBalance(A.expenses, A.advances, b.id);
-    return {ID:b.id, name:b.name, n:e.filter(live).length, spent:sum(e.filter(live)), pending:sum(e.filter(x=>x.Status==='Pending'||x.Status==='Query')),
-      approved:sum(e.filter(x=>x.Status==='Approved'||x.Status==='Paid')), rejected:sum(e.filter(x=>x.Status==='Rejected')),
-      advGiven:bb.given, advBal:bb.bal};
+    const e = ex.filter(x => x.BranchID === b.id), bb = advBalance(A.expenses, A.advances, b.id);
+    return {ID:b.id, name:b.name + (b.active === 'No' ? ' (stopped)' : ''), n:e.filter(live).length, spent:sumBy(e.filter(live)), pending:sumBy(e.filter(x=>openSt(x))),
+      approved:sumBy(e.filter(x=>x.Status==='Approved'||x.Status==='Paid')), rejected:sumBy(e.filter(x=>x.Status==='Rejected')), advGiven:bb.given, advBal:bb.bal};
   });
   const maxSp = Math.max(0, ...brRows.map(r=>r.spent));
   const brTable = listview('dashBr', [
-    {key:'name', label:'Branch'}, {key:'n', label:'Entries', num:true},
-    {key:'spent', label:'Total spent', num:true, fmt:R0}, {key:'bar', label:'', render:r=>barCell(r.spent, maxSp), sortVal:r=>r.spent},
-    {key:'pending', label:'Open', num:true, fmt:R0}, {key:'approved', label:'Approved', num:true, fmt:R0},
-    {key:'rejected', label:'Rejected', num:true, fmt:R0}, {key:'advGiven', label:'Adv. given (all time)', num:true, fmt:R0},
-    {key:'advBal', label:'Adv. balance', num:true, render:r=>el('span',{text:R0(r.advBal), style:r.advBal<0?'color:#b00000;font-weight:bold':''}), sortVal:r=>r.advBal}],
-    brRows, {sortKey:'spent', sortDir:-1, rerender:render, onRow:r=>{ S.f.branch = r.ID; render(); },
-      foot:{name:'Total', n:String(brRows.reduce((s,r)=>s+r.n,0)), spent:R0(sum(brRows,'spent')), pending:R0(sum(brRows,'pending')), approved:R0(sum(brRows,'approved')), rejected:R0(sum(brRows,'rejected')), advGiven:R0(sum(brRows,'advGiven')), advBal:R0(sum(brRows,'advBal'))}});
+    {key:'name', label:'Branch'}, {key:'n', label:'Entries', num:true, mh:true},
+    {key:'spent', label:'Spent', num:true, fmt:R0, tip:'Total spent (not Rejected, not Withdrawn).'}, {key:'bar', label:'', mh:true, render:r=>barCell(r.spent, maxSp), sortVal:r=>r.spent},
+    {key:'pending', label:'Open', num:true, fmt:R0, tip:'Pending + Query + Owner Review.'}, {key:'approved', label:'Approved', num:true, fmt:R0, mh:true},
+    {key:'rejected', label:'Rejected', num:true, fmt:R0, mh:true}, {key:'advGiven', label:'Adv. given', num:true, fmt:R0, mh:true, tip:'Advances approved or paid (all time).'},
+    {key:'advBal', label:'Adv. balance', num:true, tip:'Advance given minus spent from advance (all time).', render:r=>el('span',{text:R0(r.advBal), style:r.advBal<0?'color:#b00000;font-weight:bold':''}), sortVal:r=>r.advBal}],
+    brRows, {sortKey:'spent', sortDir:-1, rerender:render, rowTip:'Click to show only this branch.', onRow:r=>{ S.f.branch = r.ID; render(); },
+      foot:{name:'Total', n:String(brRows.reduce((s,r)=>s+r.n,0)), spent:R0(sumBy(brRows,'spent')), pending:R0(sumBy(brRows,'pending')), approved:R0(sumBy(brRows,'approved')), rejected:R0(sumBy(brRows,'rejected')), advGiven:R0(sumBy(brRows,'advGiven')), advBal:R0(sumBy(brRows,'advBal'))}});
 
-  // category table
   const cats = {}; exLive.forEach(x => { cats[x.Category] = (cats[x.Category]||0) + num(x.Total); });
-  const tot = sum(exLive);
+  const tot = sumBy(exLive);
   const catRows = Object.entries(cats).map(([k,v]) => ({ID:k, cat:k, amt:v, pct: tot ? v/tot*100 : 0}));
   const maxC = Math.max(0, ...catRows.map(r=>r.amt));
-  const catTable = listview('dashCat', [
-    {key:'cat', label:'Category'}, {key:'amt', label:'Amount', num:true, fmt:R0},
+  const catTable = listview('dashCat', [{key:'cat', label:'Category'}, {key:'amt', label:'Amount', num:true, fmt:R0},
     {key:'pct', label:'%', num:true, fmt:v=>v.toFixed(1)}, {key:'bar', label:'', render:r=>barCell(r.amt, maxC), sortVal:r=>r.amt}],
-    catRows, {sortKey:'amt', sortDir:-1, rerender:render, empty:'No expenses'});
+    catRows, {sortKey:'amt', sortDir:-1, rerender:render, empty:'No expenses', rowTip:'Click to see these expenses.', onRow:r=>{ S.tab='exp'; S.f.status=''; S.f.q=r.cat; render(); }});
 
-  // 6-month trend
   const endM = S.f.month || ym(today());
   const [ey, em] = endM.split('-').map(Number);
   const months = []; for (let i = 5; i >= 0; i--) { const d = new Date(ey, em-1-i, 1); months.push(d.getFullYear() + '-' + String(d.getMonth()+1).padStart(2,'0')); }
   const trend = months.map(m => A.expenses.filter(x => live(x) && (!S.f.branch || x.BranchID === S.f.branch) && ym(x.ExpenseDate) === m).reduce((s,x)=>s+num(x.Total),0));
   const maxT = Math.max(1, ...trend);
   const chart = el('div',{},
-    el('div',{class:'chart'}, trend.map((v,i) => el('div',{class:'c', title:monthName(months[i]) + ': ' + R(v)},
+    el('div',{class:'chart'}, trend.map((v,i) => el('div',{class:'c', tip:monthName(months[i]) + ': ' + R(v)},
       el('div',{class:'lbl', text: v ? R0(v) : ''}), el('div',{class:'b', style:'height:'+Math.max(v?2:0, Math.round(v/maxT*120))+'px'})))),
     el('div',{class:'chartx'}, months.map(m => el('div',{text:monthName(m)}))));
 
-  // attention list
-  const att = A.expenses.filter(x => (x.Status === 'Pending') && (!S.f.branch || x.BranchID === S.f.branch))
-    .sort((a,b) => String(a.SubmittedAt).localeCompare(String(b.SubmittedAt))).slice(0, 15);
+  const todo = isOwner() ? A.expenses.filter(x => x.Status === 'Owner Review' || x.Status === 'Pending') : A.expenses.filter(x => x.Status === 'Pending');
+  const att = todo.filter(x => !S.f.branch || x.BranchID === S.f.branch)
+    .sort((a,b) => (a.Status === 'Owner Review' ? -1 : 0) - (b.Status === 'Owner Review' ? -1 : 0) || String(a.SubmittedAt).localeCompare(String(b.SubmittedAt))).slice(0, 15);
   const attTable = listview('dashAtt', [
-    {key:'ID', label:'Ref'}, {key:'SubmittedAt', label:'Submitted', fmt:fmtDate}, {key:'Branch', label:'Branch'},
-    {key:'Category', label:'Category'}, {key:'Total', label:'Total', num:true, fmt:R0}, {key:'fl', label:'Flags', render:r=>flags(r, isDup)}],
-    att, {rerender:render, onRow:r=>detailExp(r, true, isDup), empty:'Nothing pending. Good.'});
+    {key:'ID', label:'Ref'}, {key:'SubmittedAt', label:'Sent', fmt:fmtDate, mh:true}, {key:'Branch', label:'Branch'},
+    {key:'Category', label:'Category', mh:true}, {key:'Total', label:'Total', num:true, fmt:R0}, {key:'Status', label:'Status', render:r=>statusSpan(r.Status), mh:true}, {key:'fl', label:'Flags', render:r=>flags(r, isDup), mh:true}],
+    att, {rerender:render, rowTip:'Click to open and decide.', onRow:r=>detailExp(r, isDup), empty:'Nothing to do. Good.'});
+
+  const warn = isOwner() && A.warnings && A.warnings.length ? el('div',{class:'warnbox'}, iconEl('warn'), el('div',{}, el('b',{text:'Security'}), A.warnings.map(w => el('div',{text:'• ' + w})),
+    el('button',{class:'btn sm', style:'margin-top:4px', text:'Fix now', tip:'Go to Branches / Settings to change PINs.', onclick:()=>{ S.tab = /Accountant/.test(A.warnings.join()) ? 'set' : 'br'; render(); }}))) : null;
 
   return el('div',{},
-    el('div',{class:'hint', style:'margin-bottom:6px', text:'Period: ' + period + '. Click a box or row to open the list.'}),
+    warn,
+    el('div',{class:'hint', style:'margin-bottom:6px', text:'Period: ' + period + '. Approval limit: ' + R0(CFG.limit) + '. Click a box or row to open the list.'}),
     el('div',{class:'kpis'},
-      kpi('Pending approval', String(pend.length), R(sum(pend)), goExp('Pending')),
-      kpi('Query (waiting branch)', String(qry.length), R(sum(qry)), goExp('Query')),
-      kpi('Approved / Paid', R0(sum(appr)), appr.length + ' entries', goExp('Approved')),
-      kpi('Total spent', R0(tot), exLive.length + ' entries' + (noBill ? ', ' + noBill + ' no bill' : '')),
-      kpi('Reimbursement due', R0(sum(reimb)), reimb.length + ' approved, own money', () => { S.tab='exp'; S.f.status='Approved'; S.f.q=''; render(); }),
-      kpi('Advance balance', R0(bal.bal), 'Given ' + R0(bal.given) + ' / spent ' + R0(bal.spent)),
-      kpi('Advance requests', String(advPend.length), R(sum(advPend,'Amount')) + ' pending', () => { S.tab='adv'; S.f.status='Pending'; render(); })),
+      kpi(isOwner() ? 'Waiting for YOU' : 'Waiting for Owner', String(own.length + ownAdv.length), R0(sumBy(own)) + (ownAdv.length ? ' + ' + ownAdv.length + ' adv.' : ''), go('exp','Owner Review'), 'More than the limit. Owner must approve.'),
+      kpi('Pending approval', String(pend.length), R0(sumBy(pend)), go('exp','Pending'), 'New entries waiting for the accountant.'),
+      kpi('Query (branch)', String(qry.length), R0(sumBy(qry)), go('exp','Query'), 'Waiting for the branch to reply.'),
+      kpi('Approved / Paid', R0(sumBy(appr)), appr.length + ' entries', go('exp','Approved'), 'Approved or paid in this period.'),
+      kpi('Total spent', R0(tot), exLive.length + ' entries' + (noBill ? ', ' + noBill + ' no bill' : ''), null, 'All expenses except Rejected and Withdrawn.'),
+      kpi('Reimburse due', R0(sumBy(reimb)), reimb.length + ' approved, own money', go('exp','Approved'), 'Branch staff paid with own money. Approved, not paid yet.'),
+      kpi('Advance balance', R0(bal.bal), 'Given ' + R0(bal.given) + ' / spent ' + R0(bal.spent), null, 'Advance given minus spent from advance.'),
+      kpi('Advance requests', String(advPend.length), R0(sumBy(advPend,'Amount')) + ' pending', go('adv','Pending'), 'New advance requests.')),
     el('fieldset',{}, el('legend',{text:'Branch summary'}), brTable),
     el('div',{class:'cols'},
       el('fieldset',{}, el('legend',{text:'By category'}), catTable),
       el('fieldset',{}, el('legend',{text:'Last 6 months (spent)'}), chart)),
-    el('fieldset',{}, el('legend',{text:'Oldest pending (first 15)'}), attTable));
+    el('fieldset',{}, el('legend',{text: isOwner() ? 'To do (Owner review first)' : 'Oldest pending (first 15)'}), attTable));
 }
 
-/* ======================= ACCOUNTANT: EXPENSES ======================= */
+/* ======================= STAFF: EXPENSES ======================= */
 function viewExp(){
-  if (!S.all) return el('div');
+  if (!S.all) return el('div',{class:'hint', text:'Loading...'});
   const isDup = dupMap(S.all.expenses);
   const rows = filtExp(S.all.expenses);
   [...S.sel].forEach(id => { if (!rows.some(r => r.ID === id)) S.sel.delete(id); });
   const selRows = rows.filter(r => S.sel.has(r.ID));
-  const bulk = async (status, okFrom) => {
-    const list = selRows.filter(r => okFrom.includes(r.Status));
-    if (!list.length) return msg('No selected entry can be set to ' + status + '.', 'Bulk', 'warn');
-    if (!(await ask(status + ' ' + list.length + ' entries?\nTotal ' + R(list.reduce((s,x)=>s+num(x.Total),0)), 'Bulk ' + status))) return;
-    let done = 0;
-    for (const r of list) { try { await api('setStatus', {kind:'expense', id:r.ID, status, remark:r.Remark||''}); done++; setStatus(status + ' ' + done + '/' + list.length); } catch(e){ await err(e); break; } }
-    S.sel.clear(); await refresh(true); msg(done + ' entries set to ' + status + '.', 'Bulk', 'info');
+  let bulkRunning = false;
+  const bulk = async (to) => {
+    if (bulkRunning) return;
+    const list = selRows.filter(r => staffActions(r.Status, num(r.Total)).includes(to));
+    if (!list.length) return msg('No selected entry can be set to ' + to + '.', 'Bulk', 'warn');
+    const big = !isOwner() && to === 'Approved' ? list.filter(r => num(r.Total) > CFG.limit).length : 0;
+    if (!(await ask(to + ' ' + list.length + ' entries?\nTotal ' + R(sumBy(list)) + (big ? '\n\nNOTE: ' + big + ' are more than the limit. They go to the Owner.' : ''), 'Bulk ' + to))) return;
+    bulkRunning = true;
+    let done = 0, toOwner = 0; const fails = [];
+    for (const r of list) {
+      try { const res = await api('setStatus', {kind:'expense', id:r.ID, status:to, remark:r.Remark||'', expect:r.Status}); done++; if (res.status === 'Owner Review') toOwner++; setStatus(to + ' ' + done + '/' + list.length); }
+      catch(e){ fails.push(r.ID + ': ' + e.message); if (/PIN|Too many/.test(e.message)) break; }
+    }
+    bulkRunning = false; S.sel.clear(); await refresh(true);
+    msg(done + ' entries done.' + (toOwner ? '\n' + toOwner + ' sent to the Owner.' : '') + (fails.length ? '\n\nNot done:\n' + fails.slice(0,8).join('\n') : ''), 'Bulk', fails.length ? 'warn' : 'info');
   };
   const cols = [
-    {key:'ID', label:'Ref'}, {key:'ExpenseDate', label:'Date', fmt:fmtDate}, {key:'Branch', label:'Branch'},
-    {key:'SubmittedBy', label:'By'}, {key:'Category', label:'Category'}, {key:'Description', label:'Description'},
-    {key:'Total', label:'Total', num:true, fmt:R}, {key:'PaidFrom', label:'Paid from', fmt:v=>String(v||'').replace(' (reimburse)','')},
+    {key:'ID', label:'Ref'}, {key:'ExpenseDate', label:'Date', fmt:fmtDate, mh:true}, {key:'Branch', label:'Branch'},
+    {key:'SubmittedBy', label:'By', mh:true}, {key:'Category', label:'Category', mh:true}, {key:'Description', label:'Description', mh:true},
+    {key:'Total', label:'Total', num:true, fmt:R0}, {key:'PaidFrom', label:'Paid from', mh:true, fmt:v=>String(v||'').replace(' (reimburse)','')},
     {key:'Status', label:'Status', render:r=>statusSpan(r.Status)},
-    {key:'bills', label:'Bills', render:r=>String(billIds(r).length||'-'), sortVal:r=>billIds(r).length},
-    {key:'fl', label:'Flags', render:r=>flags(r, isDup), sortVal:r=>(billIds(r).length?0:1)+(isDup(r)?2:0)}];
+    {key:'bills', label:'Bills', mh:true, render:r=>String(billIds(r).length||'-'), sortVal:r=>billIds(r).length},
+    {key:'fl', label:'Flags', mh:true, render:r=>flags(r, isDup), sortVal:r=>(billIds(r).length?0:1)+(isDup(r)?2:0)}];
   return el('div',{},
     el('div',{class:'row', style:'margin-bottom:6px'},
       el('span',{text: S.sel.size + ' selected'}),
-      el('button',{class:'btn sm', text:'✔ Approve selected', disabled:!S.sel.size, onclick:()=>bulk('Approved', ['Pending','Query'])}),
-      el('button',{class:'btn sm', text:'₹ Mark paid', disabled:!S.sel.size, onclick:()=>bulk('Paid', ['Approved'])}),
-      el('button',{class:'btn sm', text:'Clear selection', disabled:!S.sel.size, onclick:()=>{ S.sel.clear(); render(); }})),
-    listview('exp', cols, rows, {sortKey:'ID', sortDir:-1, check:true, sel:S.sel, checkable:r=>r.Status!=='Withdrawn' && r.Status!=='Paid',
-      rerender:render, onRow:r=>detailExp(r, true, isDup),
-      foot:{ID: rows.length + ' rows', Total: R(rows.filter(live).reduce((s,x)=>s+num(x.Total),0))}}),
-    el('div',{class:'hint', style:'margin-top:4px', text:'Click a row to open. Click a column title to sort. Total excludes Rejected and Withdrawn.'}));
+      el('button',{class:'btn sm', text: isOwner() ? '✔ Approve selected' : '✔ Approve selected', disabled:!S.sel.size, tip: isOwner() ? 'Approve all selected entries.' : 'Approve all selected entries.\nEntries over the limit go to the Owner.', onclick:()=>bulk('Approved')}),
+      el('button',{class:'btn sm', text:'₹ Mark paid', disabled:!S.sel.size, tip:'Mark selected Approved entries as paid.', onclick:()=>bulk('Paid')}),
+      el('button',{class:'btn sm', text:'Clear selection', disabled:!S.sel.size, tip:'Unselect all rows.', onclick:()=>{ S.sel.clear(); render(); }})),
+    listview('exp', cols, rows, {sortKey:'ID', sortDir:-1, check:true, sel:S.sel, checkable:r=>staffActions(r.Status, num(r.Total)).some(a => a === 'Approved' || a === 'Paid'),
+      rerender:render, rowTip:'Click to open: see bill, approve, query, reject.', onRow:r=>detailExp(r, isDup),
+      foot:{ID: rows.length + ' rows', Total: R0(sumBy(rows.filter(live)))}}),
+    el('div',{class:'hint', style:'margin-top:4px', text:'Click a row to open. Click a column title to sort. Total does not include Rejected and Withdrawn.'}));
 }
 
-/* ======================= ACCOUNTANT: ADVANCES ======================= */
+/* ======================= STAFF: ADVANCES ======================= */
 function viewAdv(){
-  if (!S.all) return el('div');
+  if (!S.all) return el('div',{class:'hint', text:'Loading...'});
   const rows = filtAdv(S.all.advances);
-  const cols = [
-    {key:'ID', label:'Ref'}, {key:'RequestedAt', label:'Requested', fmt:fmtDate}, {key:'Branch', label:'Branch'},
-    {key:'RequestedBy', label:'By'}, {key:'Purpose', label:'Purpose'}, {key:'Amount', label:'Asked', num:true, fmt:R},
-    {key:'NeededBy', label:'Needed by', fmt:fmtDate}, {key:'Status', label:'Status', render:r=>statusSpan(r.Status)},
-    {key:'ApprovedAmount', label:'Approved', num:true, fmt:v=>v===''?'':R(v)}, {key:'Remark', label:'Remark'}];
   return el('div',{},
-    listview('adv', cols, rows, {sortKey:'ID', sortDir:-1, rerender:render, onRow:r=>detailAdv(r, true),
-      foot:{ID: rows.length + ' rows', Amount: R(rows.filter(live).reduce((s,x)=>s+num(x.Amount),0)), ApprovedAmount: R(rows.reduce((s,x)=>s+num(x.ApprovedAmount),0))}}));
+    listview('adv', [
+      {key:'ID', label:'Ref'}, {key:'RequestedAt', label:'Date', fmt:fmtDate, mh:true}, {key:'Branch', label:'Branch'},
+      {key:'RequestedBy', label:'By', mh:true}, {key:'Purpose', label:'Purpose', mh:true}, {key:'Amount', label:'Asked', num:true, fmt:R0},
+      {key:'NeededBy', label:'Needed by', fmt:fmtDate, mh:true}, {key:'Status', label:'Status', render:r=>statusSpan(r.Status)},
+      {key:'ApprovedAmount', label:'Approved', num:true, fmt:v=>v===''?'':R0(v), mh:true}, {key:'Remark', label:'Remark', mh:true}],
+      rows, {sortKey:'ID', sortDir:-1, rerender:render, rowTip:'Click to approve, reject or mark paid.', onRow:r=>detailAdv(r),
+        foot:{ID: rows.length + ' rows', Amount: R0(sumBy(rows.filter(live),'Amount')), ApprovedAmount: R0(sumBy(rows,'ApprovedAmount'))}}));
 }
 
-/* ======================= ACCOUNTANT: BRANCHES ======================= */
+/* ======================= STAFF: BRANCHES + SHARE ======================= */
+async function shareDialog(b){
+  const link = appLink() + (b ? '?b=' + encodeURIComponent(b.id) : '');
+  const withPin = el('input',{type:'checkbox', class:'chk', tip:'Add the branch PIN to the message. Send it only to the right person.'});
+  const box = el('textarea',{readonly:true, style:'width:100%;min-height:150px', tip:'This message is sent. You can copy it.'});
+  const make = () => box.value = 'PMJ Expense Desk' + (b ? ' - ' + b.name : '') + '\n\n1. Open this link on your phone:\n' + link +
+    '\n2. Tap "Install app on this device" (iPhone: Share > Add to Home Screen).\n3. Log on: select ' + (b ? 'branch "' + b.name + '"' : 'your branch') + ', type your name and PIN.' +
+    (b && withPin.checked && b.pin ? '\n\nPIN: ' + b.pin + '\nDo not share the PIN.' : '\n\nAsk the office for your PIN.');
+  withPin.onchange = make; make();
+  await dialog({title:'Share app link' + (b ? ' - ' + b.name : ''), wide:true, body: el('div',{},
+    el('div',{class:'row', style:'margin-bottom:6px'}, el('b',{text:'Link: '}), el('a',{href:link, target:'_blank', rel:'noopener', text:link, style:'word-break:break-all'})),
+    b && isOwner() ? el('label',{style:'display:block;margin-bottom:6px'}, withPin, ' Add PIN to the message') : null,
+    box),
+    buttons:[
+      {label:'📋 Copy', tip:'Copy the message. Paste it in WhatsApp, SMS or email.', action: async () => {
+        try { await navigator.clipboard.writeText(box.value); setStatus('Copied'); await msg('Message copied.', 'Share', 'info'); }
+        catch(e){ box.focus(); box.select(); try { document.execCommand('copy'); await msg('Message copied.', 'Share', 'info'); } catch(x){ await msg('Select the text and copy it by hand.', 'Share', 'warn'); } }
+        return false; }},
+      {label:'WhatsApp', def:true, tip:'Open WhatsApp with this message. Select the person and send.', action: () => { window.open('https://wa.me/?text=' + encodeURIComponent(box.value), '_blank', 'noopener'); return false; }},
+      ...(navigator.share ? [{label:'Share...', tip:'Share with other apps on this phone.', action: async () => { try { await navigator.share({title:'PMJ Expense Desk', text:box.value}); } catch(e){} return false; }}] : []),
+      {label:'Close', value:null, tip:'Close this window.'}]});
+}
 function viewBranches(){
-  if (!S.all) return el('div');
+  if (!S.all) return el('div',{class:'hint', text:'Loading...'});
+  const own = isOwner();
   const edit = async b => {
-    const name = el('input',{maxlength:'60', value: b ? b.name : ''});
-    const pin = el('input',{inputmode:'numeric', maxlength:'8', value: b ? b.pin : String(Math.floor(1000 + Math.random()*9000))});
-    const act = el('select',{}, el('option',{value:'Yes', text:'Yes'}), el('option',{value:'No', text:'No (cannot log on)'}));
+    const name = el('input',{maxlength:'60', value: b ? b.name : '', tip:'Branch name. It shows in the branch list.'});
+    const pin = el('input',{inputmode:'numeric', maxlength:'8', value: b ? b.pin : String(Math.floor(1000 + Math.random()*9000)), tip:'4 to 8 digits. Do not use 1234.'});
+    const act = el('select',{tip:'No = branch cannot log on. Old data stays.'}, el('option',{value:'Yes', text:'Yes'}), el('option',{value:'No', text:'No (stopped)'}));
     act.value = b ? b.active : 'Yes';
+    const genBtn = el('button',{class:'btn sm', text:'New random PIN', tip:'Make a new random 4-digit PIN.', onclick:()=>{ pin.value = String(Math.floor(1000 + Math.random()*9000)); }});
     await dialog({title: b ? 'Edit branch ' + b.id : 'Add branch', body: el('div',{class:'grid', style:'grid-template-columns:90px 1fr'},
-      el('label',{text:'Name:'}), name, el('label',{text:'PIN:'}), pin, el('label',{text:'Active:'}), act,
-      el('div',{class:'full hint', text:'PIN: 4 to 8 digits. Give the PIN to the branch staff.'})),
-      buttons:[{label:'Save', def:true, action: async () => {
-        try { await api('saveBranch', {data:{id: b ? b.id : '', name:name.value.trim(), pin:pin.value.trim(), active:act.value}}); await refresh(true); return true; }
-        catch(e){ err(e); return false; } }}, {label:'Cancel', value:null}]});
+      el('label',{text:'Name:'}), name, el('label',{text:'PIN:'}), el('div',{class:'row'}, pin, genBtn), el('label',{text:'Active:'}), act,
+      el('div',{class:'full hint', text:'After you change a PIN, branch phones with the old PIN are logged off. Send the new PIN to the branch.'})),
+      buttons:[{label:'Save', def:true, tip:'Save this branch.', action: async () => {
+        if (!name.value.trim()) { await msg('Type the branch name.', 'Branch', 'warn'); return false; }
+        if (!/^\d{4,8}$/.test(pin.value.trim())) { await msg('PIN must be 4 to 8 digits.', 'Branch', 'warn'); return false; }
+        if (pin.value.trim() === '1234' && !(await ask('1234 is the default PIN. It is not safe.\nUse it?', 'PIN', 'warn'))) return false;
+        await api('saveBranch', {data:{id: b ? b.id : '', name:name.value.trim(), pin:pin.value.trim(), active:act.value}}); await refresh(true); return true; }},
+        {label:'Cancel', value:null, tip:'Do not save.'}]});
   };
-  const cols = [{key:'id', label:'ID'}, {key:'name', label:'Branch name'}, {key:'pin', label:'PIN'},
-    {key:'active', label:'Active'}, {key:'cnt', label:'Expenses', num:true}];
+  const cols = [{key:'id', label:'ID', mh:true}, {key:'name', label:'Branch name'}];
+  if (own) cols.push({key:'pin', label:'PIN', tip:'Branch PIN. Only the Owner sees this.', render:r=>el('span',{text:r.pin, style: r.pin === '1234' ? 'color:#b00000;font-weight:bold' : '', tip: r.pin === '1234' ? 'Default PIN. Change it.' : null}), sortVal:r=>r.pin});
+  cols.push({key:'active', label:'Active'}, {key:'cnt', label:'Expenses', num:true, mh:true},
+    {key:'sh', label:'Share', render:r=>el('button',{class:'btn sm', text:'Share', tip:'Send the app link (and PIN) to this branch.', onclick:e=>{ e.stopPropagation(); shareDialog(S.all.branches.find(b=>b.id===r.id)); }})});
   const rows = S.all.branches.map(b => Object.assign({ID:b.id, cnt: S.all.expenses.filter(x=>x.BranchID===b.id).length}, b));
   return el('div',{},
-    el('div',{class:'row', style:'margin-bottom:6px'}, el('button',{class:'btn', text:'+ Add branch...', onclick:()=>edit(null)})),
-    listview('br', cols, rows, {sortKey:'id', sortDir:1, rerender:render, onRow:r=>edit(S.all.branches.find(b=>b.id===r.id))}),
-    el('div',{class:'hint', style:'margin-top:4px', text:'Click a branch to change name, PIN or active status. Set Active = No to stop a branch (old data stays).'}));
+    el('div',{class:'row', style:'margin-bottom:6px'},
+      own ? el('button',{class:'btn', text:'+ Add branch...', tip:'Add a new branch with its own PIN.', onclick:()=>edit(null)}) : null,
+      el('button',{class:'btn', text:'🔗 Share app link', tip:'Send the app link to anyone (no PIN in the message).', onclick:()=>shareDialog(null)})),
+    el('div',{class:'sunken', style:'padding:6px;margin-bottom:6px;word-break:break-all', tip:'This is the app link for all users.'}, el('b',{text:'App link: '}), el('a',{href:appLink(), target:'_blank', rel:'noopener', text:appLink()})),
+    listview('br', cols, rows, {sortKey:'id', sortDir:1, rerender:render, rowTip: own ? 'Click to change name, PIN or active.' : null, onRow: own ? r=>edit(S.all.branches.find(b=>b.id===r.id)) : null}),
+    el('div',{class:'hint', style:'margin-top:4px', text: own ? 'Click a branch to change its name, PIN or active status. Set Active = No to stop a branch (old data stays).' : 'Only the Owner can add branches or change PINs.'}));
 }
 
-/* ======================= ACCOUNTANT: SETTINGS ======================= */
-function viewSettings(){
-  const p1 = el('input',{type:'password', inputmode:'numeric', maxlength:'8', style:'width:150px'});
-  const p2 = el('input',{type:'password', inputmode:'numeric', maxlength:'8', style:'width:150px'});
+/* ======================= OWNER: LOG ======================= */
+function viewLog(){
+  if (!S.all || !S.all.log) return el('div',{class:'hint', text:'Loading...'});
+  const q = el('input',{type:'search', placeholder:'Search log...', value:S.logQ, style:'width:220px', tip:'Search by name, action, ref or detail.'});
+  let t; q.addEventListener('input', () => { clearTimeout(t); t = setTimeout(() => { S.logQ = q.value; render(); const n = $('#panel input[type=search]'); if (n) { n.focus(); try { n.setSelectionRange(n.value.length, n.value.length); } catch(e){} } }, 300); });
+  const s = S.logQ.trim().toLowerCase();
+  const rows = S.all.log.map((x,i) => Object.assign({ID:'L'+i}, x)).filter(x => !s || [x.Who,x.Action,x.Ref,x.Detail].join(' ').toLowerCase().includes(s));
   return el('div',{},
-    el('fieldset',{}, el('legend',{text:'Change accountant PIN'}),
-      el('div',{class:'grid'}, el('label',{text:'New PIN:'}), p1, el('label',{text:'Type again:'}), p2),
-      el('div',{class:'row', style:'justify-content:flex-end;margin-top:8px'}, el('button',{class:'btn', text:'Change PIN', onclick: async () => {
-        if (p1.value !== p2.value) return msg('The two PINs are not the same.', 'PIN', 'warn');
-        if (!/^\d{4,8}$/.test(p1.value)) return msg('PIN must be 4 to 8 digits.', 'PIN', 'warn');
-        try { await api('setAcctPin', {newPin:p1.value}); S.session.pin = p1.value; store.set('session', S.session); p1.value = p2.value = ''; msg('Accountant PIN changed.', 'PIN', 'info'); }
-        catch(e){ err(e); } }}))),
+    el('div',{class:'row', style:'margin-bottom:6px'}, q, el('span',{class:'hint', text:'Last 300 actions. Full log: Google Sheet > Log tab.'})),
+    listview('log', [{key:'Time', label:'Time'}, {key:'Who', label:'Who'}, {key:'Action', label:'Action'}, {key:'Ref', label:'Ref'}, {key:'Detail', label:'Detail', mh:true}],
+      rows, {sortKey:'Time', sortDir:-1, rerender:render, rowTip:'Click to see the full line.', onRow:r=>msg(r.Time + '\n' + r.Who + '\n' + r.Action + ' ' + r.Ref + '\n\n' + r.Detail, 'Log', 'info')}));
+}
+
+/* ======================= SETTINGS ======================= */
+function pinBox(target, label, tip){
+  const p1 = el('input',{type:'password', inputmode:'numeric', maxlength:'8', style:'width:150px', tip});
+  const p2 = el('input',{type:'password', inputmode:'numeric', maxlength:'8', style:'width:150px', tip:'Type the same PIN again.'});
+  const b = el('button',{class:'btn', text:'Change PIN', tip:'Save the new ' + label + '.', onclick: async () => {
+    if (!/^\d{4,8}$/.test(p1.value)) return msg('PIN must be 4 to 8 digits.', 'PIN', 'warn');
+    if (p1.value !== p2.value) return msg('The two PINs are not the same.', 'PIN', 'warn');
+    if (!(await ask('Change the ' + label + '?' + (target === 'acct' ? '\nThe accountant is logged off. Give the new PIN to the accountant.' : ''), 'PIN'))) return;
+    b.disabled = true;
+    try { await api('setPin', {target, newPin:p1.value}); if (target === 'owner') { S.session.pin = p1.value; store.set('session', S.session, S.session.remember !== false); }
+      p1.value = p2.value = ''; msg(label + ' changed.', 'PIN', 'info'); refresh(true); }
+    catch(e){ err(e); } finally { b.disabled = false; }
+  }});
+  return el('fieldset',{}, el('legend',{text:'Change ' + label}),
+    el('div',{class:'grid'}, el('label',{text:'New PIN:'}), p1, el('label',{text:'Type again:'}), p2),
+    el('div',{class:'row', style:'justify-content:flex-end;margin-top:8px'}, b));
+}
+function viewSettings(){
+  const own = isOwner();
+  const parts = [];
+  if (own) {
+    const lim = el('input',{type:'number', min:'0', step:'500', value:String(CFG.limit), style:'width:150px', tip:'Expenses and advances more than this amount need Owner approval.'});
+    const lb = el('button',{class:'btn', text:'Save limit', tip:'Save the approval limit.', onclick: async () => {
+      if (!(num(lim.value) >= 0) || lim.value === '') return msg('Type a correct amount.', 'Limit', 'warn');
+      lb.disabled = true;
+      try { await api('setLimit', {limit:String(num(lim.value))}); msg('Approval limit is now ' + R0(lim.value) + '.', 'Limit', 'info'); refresh(true); } catch(e){ err(e); } finally { lb.disabled = false; }
+    }});
+    parts.push(
+      el('fieldset',{}, el('legend',{text:'Approval limit (Owner approval above this)'}),
+        el('div',{class:'row'}, el('span',{text:'₹'}), lim, lb),
+        el('div',{class:'hint', style:'margin-top:4px', text:'Accountant approves up to this amount. More than this goes to "Owner Review". 0 = Owner approves all.'})),
+      pinBox('acct', 'Accountant PIN', 'New Accountant PIN: 4 to 8 digits.'),
+      pinBox('owner', 'Owner PIN', 'New Owner PIN: 4 to 8 digits. Keep it secret.'),
+      el('fieldset',{}, el('legend',{text:'If the accountant must be stopped'}),
+        el('div',{style:'white-space:pre-line', text:'1. Change the Accountant PIN here. The accountant is logged off immediately.\n2. Change the branch PINs if the accountant knows them (Branches tab).\n3. Look at the Log tab for all actions.\n4. To undo changes: open the Google Sheet > File > Version history.'})));
+  }
+  parts.push(
+    el('fieldset',{}, el('legend',{text:'This device'}),
+      el('div',{class:'row'},
+        el('button',{class:'btn instBtn hidden', text:'⬇ Install app', tip:'Install this app on this device.', onclick:doInstall}),
+        el('button',{class:'btn', text:'Sign out', tip:'Log off from this device.', onclick:()=>signOut()}))),
     el('fieldset',{}, el('legend',{text:'About'}),
       el('div',{class:'kv'},
-        el('div',{text:'App'}), el('div',{text:'PMJ Expense Desk v1.0'}),
-        el('div',{text:'Data'}), el('div',{text:'Google Sheet (tabs: Expenses, Advances, Branches, Log)'}),
-        el('div',{text:'Bills'}), el('div',{text:'Google Drive folder "PMJ Expense Bills", one folder per branch'}),
-        el('div',{text:'Bill links'}), el('div',{text: S.all && S.all.shareBills === 'YES' ? 'Anyone with the link can view' : 'Only owner'}))),
-    el('div',{class:'row', style:'justify-content:flex-end;margin-top:10px'}, el('button',{class:'btn', text:'Sign out', onclick:()=>signOut()})));
+        el('div',{text:'App'}), el('div',{text:'PMJ Expense Desk v' + APP_VERSION}),
+        el('div',{text:'You are'}), el('div',{text:ROLE[S.session.role]}),
+        el('div',{text:'Approval limit'}), el('div',{text:R0(CFG.limit)}),
+        el('div',{text:'Data'}), el('div',{text:'Google Sheet (Expenses, Advances, Branches, Log)'}),
+        el('div',{text:'Bills'}), el('div',{text:'Google Drive folder "PMJ Expense Bills"'}),
+        el('div',{text:'App link'}), el('div',{}, el('a',{href:appLink(), target:'_blank', rel:'noopener', text:appLink()})))));
+  setTimeout(showInstall, 0);
+  return el('div',{}, parts);
+}
+
+/* ======================= HELP ======================= */
+function showHelp(){
+  const role = S.session ? S.session.role : 'branch';
+  const H = {
+    branch: 'BRANCH\n\n1. New Expense: fill the form. Attach bill photos or PDF. Click Submit.\n2. Advance Request: ask for money before you spend.\n3. My Entries: see status and remarks.\n\nStatus:\nPending = waiting for accountant.\nQuery = read the remark, withdraw and send again.\nOwner Review = big amount, Owner checks.\nApproved / Paid / Rejected.\n\nTIP: Keep the mouse on a button (or press and hold on a phone) to see what it does.',
+    acct: 'ACCOUNTANT\n\n1. Dashboard: totals for the filter.\n2. Expenses: click a row, look at the bill, then Approve / Query / Reject / Mark paid.\n3. Tick rows to approve many at a time.\n4. More than the limit: your approval sends it to the Owner.\n5. Export to Excel: exports what the filters show.\n\nFlags: NO BILL, DUP? (possible duplicate), BIG (over limit).\n\nTIP: Keep the mouse on a button to see what it does.',
+    owner: 'OWNER\n\n1. Dashboard: "Waiting for YOU" shows big entries for your approval.\n2. Expenses / Advances: approve, reject, undo paid.\n3. Branches: add branches, set PINs, share the app link.\n4. Log: every action, who and when.\n5. Settings: approval limit, Accountant PIN, Owner PIN.\n\nTIP: Keep the mouse on a button to see what it does.'
+  };
+  msg(H[role] || H.branch, 'Help', 'info');
 }
 
 /* ======================= EXPORT EXCEL ======================= */
@@ -944,62 +1233,85 @@ function loadXLSX(){
   return xlsxP || (xlsxP = new Promise((res, rej) => {
     const s = document.createElement('script');
     s.src = 'https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js';
-    s.onload = res; s.onerror = () => { xlsxP = null; rej(new Error('Cannot load Excel tool. Check internet.')); };
+    s.onload = () => window.XLSX ? res() : rej(new Error('Excel tool did not load.'));
+    s.onerror = () => { xlsxP = null; s.remove(); rej(new Error('Cannot load the Excel tool. Check internet.')); };
     document.head.append(s);
   }));
 }
+let exporting = false;
 async function exportExcel(){
-  if (!S.all) return;
-  try { setStatus('Preparing Excel...'); await loadXLSX(); } catch(e){ return err(e); }
-  const A = S.all;
-  const ex = S.tab === 'exp' ? filtExp(A.expenses) : filtExp(A.expenses, {ignoreStatus:true});
-  const ad = S.tab === 'adv' ? filtAdv(A.advances) : filtAdv(A.advances, {ignoreStatus:true});
-  const expRows = ex.map(x => ({'Ref':x.ID, 'Expense Date':fmtDate(x.ExpenseDate), 'Submitted At':x.SubmittedAt, 'Branch':x.Branch, 'Submitted By':x.SubmittedBy,
-    'Category':x.Category, 'Description':x.Description, 'Vendor':x.Vendor, 'Bill No':x.BillNo, 'Amount':num(x.Amount), 'GST':num(x.GST), 'Total':num(x.Total),
-    'Paid From':x.PaidFrom, 'Payment Mode':x.PaymentMode, 'Advance Ref':x.AdvanceRef, 'Status':x.Status, 'Remark':x.Remark, 'Action At':x.ActionAt,
-    'Bill Count':billIds(x).length, 'Bill Links':billIds(x).map(id=>'https://drive.google.com/file/d/'+id+'/view').join(' ')}));
-  const advRows = ad.map(x => ({'Ref':x.ID, 'Requested At':x.RequestedAt, 'Branch':x.Branch, 'Requested By':x.RequestedBy, 'Purpose':x.Purpose,
-    'Amount Asked':num(x.Amount), 'Needed By':fmtDate(x.NeededBy), 'Status':x.Status, 'Approved Amount':x.ApprovedAmount===''?'':num(x.ApprovedAmount), 'Remark':x.Remark, 'Action At':x.ActionAt}));
-  const exAll = filtExp(A.expenses, {ignoreStatus:true}).filter(live);
-  const brRows = A.branches.filter(b => !S.f.branch || b.id === S.f.branch).map(b => {
-    const e = exAll.filter(x => x.BranchID === b.id); const bb = advBalance(A.expenses, A.advances, b.id);
-    const s = (l) => l.reduce((t,x)=>t+num(x.Total),0);
-    return {'Branch':b.name, 'Entries':e.length, 'Total Spent':s(e), 'Open (Pending+Query)':s(e.filter(x=>x.Status==='Pending'||x.Status==='Query')),
-      'Approved':s(e.filter(x=>x.Status==='Approved')), 'Paid':s(e.filter(x=>x.Status==='Paid')),
-      'From Advance':s(e.filter(x=>x.PaidFrom===PAID_FROM[0])), 'Own Money':s(e.filter(x=>x.PaidFrom===PAID_FROM[1])), 'Company Account':s(e.filter(x=>x.PaidFrom===PAID_FROM[2])),
-      'Advance Given (all time)':bb.given, 'Advance Balance':bb.bal};
-  });
-  const cats = {}; exAll.forEach(x => { const k = x.Category; cats[k] = cats[k] || {'Category':k, 'Entries':0, 'Amount':0}; cats[k].Entries++; cats[k].Amount += num(x.Total); });
-  const wb = XLSX.utils.book_new();
-  const add = (rows, name, widths) => {
-    const ws = rows.length ? XLSX.utils.json_to_sheet(rows) : XLSX.utils.aoa_to_sheet([['No data']]);
-    if (widths) ws['!cols'] = widths.map(w => ({wch:w}));
-    XLSX.utils.book_append_sheet(wb, ws, name);
-  };
-  add(expRows, 'Expenses', [11,12,17,20,16,22,40,20,14,11,9,11,22,13,11,10,30,17,6,50]);
-  add(advRows, 'Advances', [11,17,20,16,40,13,12,10,15,30,17]);
-  add(brRows, 'Branch Summary', [22,8,13,18,12,12,13,12,15,22,16]);
-  add(Object.values(cats).sort((a,b)=>b.Amount-a.Amount), 'Category Summary', [26,8,14]);
-  const info = XLSX.utils.aoa_to_sheet([['PMJ Expense Desk export', ''], ['Branch', S.f.branch ? (A.branches.find(b=>b.id===S.f.branch)||{}).name : 'All branches'],
-    ['Month', monthName(S.f.month)], ['Status filter', S.tab==='exp'||S.tab==='adv' ? (S.f.status||'All') : 'All'], ['Search', S.f.q||'-'],
-    ['Exported at', new Date().toLocaleString('en-IN')]]);
-  info['!cols'] = [{wch:18},{wch:30}];
-  XLSX.utils.book_append_sheet(wb, info, 'Info');
-  const bName = S.f.branch ? (A.branches.find(b=>b.id===S.f.branch)||{}).name.replace(/[^\w]+/g,'_') : 'All';
-  XLSX.writeFile(wb, 'PMJ_Expenses_' + bName + '_' + (S.f.month || 'AllMonths') + '_' + today() + '.xlsx');
-  setStatus();
+  if (!S.all || exporting) return;
+  exporting = true;
+  try {
+    setStatus('Preparing Excel...'); await loadXLSX();
+    const A = S.all;
+    const ex = S.tab === 'exp' ? filtExp(A.expenses) : filtExp(A.expenses, {ignoreStatus:true});
+    const ad = S.tab === 'adv' ? filtAdv(A.advances) : filtAdv(A.advances, {ignoreStatus:true});
+    const expRows = ex.map(x => ({'Ref':x.ID, 'Expense Date':fmtDate(x.ExpenseDate), 'Submitted At':x.SubmittedAt, 'Branch':x.Branch, 'Submitted By':x.SubmittedBy,
+      'Category':x.Category, 'Description':x.Description, 'Vendor':x.Vendor, 'Bill No':String(x.BillNo ?? ''), 'Amount':num(x.Amount), 'GST':num(x.GST), 'Total':num(x.Total),
+      'Paid From':x.PaidFrom, 'Payment Mode':x.PaymentMode, 'Advance Ref':x.AdvanceRef, 'Status':x.Status, 'Remark':x.Remark, 'Last Action':x.ActionAt,
+      'Bill Count':billIds(x).length, 'Bill Links':billIds(x).map(id=>'https://drive.google.com/file/d/'+id+'/view').join(' ')}));
+    const advRows = ad.map(x => ({'Ref':x.ID, 'Requested At':x.RequestedAt, 'Branch':x.Branch, 'Requested By':x.RequestedBy, 'Purpose':x.Purpose,
+      'Amount Asked':num(x.Amount), 'Needed By':fmtDate(x.NeededBy), 'Status':x.Status, 'Approved Amount':x.ApprovedAmount===''?'':num(x.ApprovedAmount), 'Remark':x.Remark, 'Last Action':x.ActionAt}));
+    const exAll = filtExp(A.expenses, {ignoreStatus:true}).filter(live);
+    const brRows = A.branches.filter(b => !S.f.branch || b.id === S.f.branch).map(b => {
+      const e = exAll.filter(x => x.BranchID === b.id), bb = advBalance(A.expenses, A.advances, b.id);
+      return {'Branch':b.name, 'Entries':e.length, 'Total Spent':sumBy(e), 'Open':sumBy(e.filter(x=>openSt(x))), 'Owner Review':sumBy(e.filter(x=>x.Status==='Owner Review')),
+        'Approved':sumBy(e.filter(x=>x.Status==='Approved')), 'Paid':sumBy(e.filter(x=>x.Status==='Paid')),
+        'From Advance':sumBy(e.filter(x=>x.PaidFrom===CFG.paidFrom[0])), 'Own Money':sumBy(e.filter(x=>x.PaidFrom===CFG.paidFrom[1])), 'Company Account':sumBy(e.filter(x=>x.PaidFrom===CFG.paidFrom[2])),
+        'Advance Given (all time)':bb.given, 'Advance Balance':bb.bal};
+    });
+    const cats = {}; exAll.forEach(x => { const k = x.Category || '-'; cats[k] = cats[k] || {'Category':k, 'Entries':0, 'Amount':0}; cats[k].Entries++; cats[k].Amount += num(x.Total); });
+    const wb = XLSX.utils.book_new();
+    const add = (rows, name, widths) => {
+      const ws = rows.length ? XLSX.utils.json_to_sheet(rows) : XLSX.utils.aoa_to_sheet([['No data for this filter']]);
+      if (widths) ws['!cols'] = widths.map(w => ({wch:w}));
+      XLSX.utils.book_append_sheet(wb, ws, name);
+    };
+    add(expRows, 'Expenses', [11,12,17,20,16,22,40,20,14,11,9,11,22,13,11,13,30,17,6,50]);
+    add(advRows, 'Advances', [11,17,20,16,40,13,12,13,15,30,17]);
+    add(brRows, 'Branch Summary', [22,8,13,12,13,12,12,13,12,15,22,16]);
+    add(Object.values(cats).sort((a,b)=>b.Amount-a.Amount), 'Category Summary', [26,8,14]);
+    const info = XLSX.utils.aoa_to_sheet([['PMJ Expense Desk export',''], ['Exported by', ROLE[S.session.role]], ['Branch', S.f.branch ? branchName(S.f.branch) : 'All branches'],
+      ['Month', monthName(S.f.month)], ['Status filter', (S.tab==='exp'||S.tab==='adv') ? (S.f.status||'All') : 'All'], ['Search', S.f.q||'-'], ['Exported at', new Date().toLocaleString('en-IN')]]);
+    info['!cols'] = [{wch:18},{wch:30}];
+    XLSX.utils.book_append_sheet(wb, info, 'Info');
+    const bName = S.f.branch ? branchName(S.f.branch).replace(/[^\w]+/g,'_') : 'All';
+    XLSX.writeFile(wb, 'PMJ_Expenses_' + bName + '_' + (S.f.month || 'AllMonths') + '_' + today() + '.xlsx');
+  } catch(e){ err(e); }
+  finally { exporting = false; setStatus(); }
 }
+
+/* ======================= INSTALL (PWA) ======================= */
+let deferredInstall = null;
+const isStandalone = () => { try { return matchMedia('(display-mode: standalone)').matches || navigator.standalone === true; } catch(e){ return false; } };
+const isIOS = /iphone|ipad|ipod/i.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+function showInstall(){ const on = !isStandalone(); document.querySelectorAll('.instBtn').forEach(b => b.classList.toggle('hidden', !on)); }
+window.addEventListener('beforeinstallprompt', e => { e.preventDefault(); deferredInstall = e; showInstall(); });
+window.addEventListener('appinstalled', () => { deferredInstall = null; showInstall(); msg('App installed.\nOpen "PMJ Expenses" from the home screen or desktop.', 'Install', 'info'); });
+async function doInstall(){
+  if (deferredInstall) { try { deferredInstall.prompt(); await deferredInstall.userChoice; } catch(e){} deferredInstall = null; showInstall(); return; }
+  if (isIOS) return msg('iPhone / iPad (use Safari):\n1. Tap the Share button (square with arrow).\n2. Tap "Add to Home Screen".\n3. Tap "Add".', 'Install app', 'info');
+  msg('Android (Chrome):\n1. Tap menu (3 dots) at the top right.\n2. Tap "Install app" or "Add to Home screen".\n\nPC (Chrome / Edge):\n1. Click the install icon at the right end of the address bar.\n2. Click "Install".\n\nNOTE: If you do not see "Install", wait 30 seconds and try again.', 'Install app', 'info');
+}
+if ('serviceWorker' in navigator && location.protocol === 'https:') window.addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));
 
 /* ======================= START ======================= */
 (async function init(){
-  if (!SCRIPT_URL || SCRIPT_URL.indexOf('PASTE_') === 0) {
-    showLogin();
-    return msg('Setup not done.\n\nOpen index.html and put your Google Apps Script Web app URL in the SCRIPT_URL line.', 'Setup', 'warn');
-  }
-  try { S.branches = (await api('branches', {}, {})).branches; }
-  catch(e){ showLogin(); return err(e); }
+  showInstall();
+  if (!SCRIPT_URL || SCRIPT_URL.indexOf('PASTE_') === 0) { showLogin('Setup not done: the server link is missing.'); return; }
+  try {
+    let c;
+    try { c = await api('config', {}, {}); }
+    catch(e){ if (/Unknown action/.test(e.message)) c = await api('branches', {}, {}); else throw e; }
+    S.branches = Array.isArray(c.branches) ? c.branches : [];
+    if (Array.isArray(c.categories) && c.categories.length) CFG.categories = c.categories;
+    if (Array.isArray(c.paidFrom) && c.paidFrom.length === 3) CFG.paidFrom = c.paidFrom;
+    if (Array.isArray(c.payModes) && c.payModes.length) CFG.payModes = c.payModes;
+    if (c.limit != null) CFG.limit = num(c.limit);
+  } catch(e){ showLogin('Cannot reach the server: ' + e.message); return; }
   const saved = store.get('session');
-  if (saved) { S.session = saved; startApp(); }
+  if (saved && saved.role && saved.pin) { S.session = saved; startApp(); }
   else showLogin();
 })();
 </script>
